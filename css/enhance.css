@@ -27,12 +27,14 @@ body.light .hero-canvas-wrap{opacity:.62}
 #portfolio .portfolio-carousel .modal_item:hover,
 #portfolio .portfolio-carousel .modal_item:focus-within{transform:translateY(-6px)}
 #portfolio .title_holder h3{overflow-wrap:break-word}
-/* Peek card reads as design: fade the carousel's right edge instead of a hard
-   clip at the profile panel; long titles clamp with ellipsis (full title on
-   the link's title/aria-label). */
-#portfolio .owl-stage-outer{
-  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 52px),transparent 100%);
-          mask-image:linear-gradient(to right,#000 calc(100% - 52px),transparent 100%)}
+/* No peek card (Round 4): .container.noright had padding-right:0, so the
+   carousel ran flush to the fixed profile-panel divider and the next card
+   hard-clipped there (mask fade did not render over the panel boundary).
+   Restore the standard right gutter so exactly the visible 1/2/3 full cards
+   fit inside the content area; stage clips cleanly at the gutter. */
+#portfolio .container.noright{padding-right:12%}
+@media(max-width:480px){#portfolio .container.noright{padding-right:10px}}
+#portfolio .owl-stage-outer{overflow:hidden;-webkit-mask-image:none;mask-image:none}
 #portfolio .portfolio-carousel .title_holder h3 a{
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
   overflow:hidden;text-overflow:ellipsis}
@@ -45,10 +47,17 @@ body.light #portfolio .owl-dot.active{background:#7a5c2e}
 .carousel-skeleton span{flex:1;aspect-ratio:1;border-radius:6px;background:rgba(255,255,255,.06);animation:skeleton-pulse 1.4s ease-in-out infinite}
 @keyframes skeleton-pulse{0%,100%{opacity:.5}50%{opacity:1}}
 
-/* Menu opens promptly: panel slide + link stagger shortened (was 1s/500ms
-   with up to ~1.9s of JS delay, leaving a briefly blank panel) */
+/* Menu links visible immediately (Round 4): no entrance animation/delay.
+   Base style.css hides #nav ul li (opacity:0, translateX(50px)) until
+   .nav-opened, and JS stagger delays left a blank first frame. Override to
+   always-visible; panel slide is the only motion. */
 .resumo_fn_navigation{transition:transform .45s ease}
-#nav ul li{transition:transform .3s ease,opacity .3s ease}
+.resumo_fn_nav_overlay{transition:transform .45s ease}
+#nav ul li{opacity:1;transform:none;transition:none}
+.resumo_fn_navigation .nav_footer{opacity:1;transform:none;transition:none}
+/* Light-theme scrim: was #eee at .9 opacity, washing hero text out while
+   the menu is open. Dark slate scrim dims the page behind the white panel. */
+body.light .resumo_fn_nav_overlay{background-color:#22333b;opacity:.72}
 
 /* Nav active-section highlight */
 #nav ul li a.active{color:var(--accent-text)}
