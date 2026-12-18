@@ -257,3 +257,80 @@ body.light .portfolio-empty{border-color:rgba(0,0,0,.25)}
   .img-skeleton{animation:none}
   .magnetic.is-returning{transition:none}
 }
+
+/* Round 10: premium glass capsule segmented controls.
+   Edkim circled the square dark box behind EN/DE (base style.css
+   .site-header-language .site-language-switcher: square bg + border).
+   Fully rounded capsule, translucent glass, soft 1px border, sliding
+   pill inside (Round 8 glide/squash + Round 9 observer fix intact).
+   No square corners on container, buttons, pill, or Menu trigger. */
+.site-language-switcher,.site-theme-switcher,
+.site-header-language .site-language-switcher{
+  display:inline-flex;align-items:center;gap:2px;padding:3px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(8,28,34,.55);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+  backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 24px rgba(0,0,0,.22)}
+body.light .site-language-switcher,body.light .site-theme-switcher,
+body.light .site-header-language .site-language-switcher{
+  background:rgba(255,255,255,.65);border-color:rgba(20,40,48,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 24px rgba(20,40,48,.10)}
+.site-language-switcher .lang-btn,.site-theme-switcher .theme-btn,
+.site-header-language .lang-btn{
+  min-height:40px;min-width:52px;padding:0 16px;margin:0;
+  border:none;border-radius:999px;background:transparent;
+  color:rgba(214,226,229,.62);font-size:13px;font-weight:600;
+  letter-spacing:1.2px;line-height:40px;text-align:center;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:color .25s ease,background-color .25s ease}
+.site-language-switcher .lang-btn:hover,.site-theme-switcher .theme-btn:hover{
+  color:#eef4f5;background:rgba(255,255,255,.06);border:none}
+.site-language-switcher .lang-btn.active,.site-theme-switcher .theme-btn.active{
+  color:#f0d9a8;background:transparent;border:none}
+body.light .site-language-switcher .lang-btn,
+body.light .site-theme-switcher .theme-btn{color:rgba(51,64,69,.58)}
+body.light .site-language-switcher .lang-btn:hover,
+body.light .site-theme-switcher .theme-btn:hover{
+  color:#22333b;background:rgba(20,40,48,.05)}
+body.light .site-language-switcher .lang-btn.active,
+body.light .site-theme-switcher .theme-btn.active{color:#6d5222}
+.site-language-switcher .lang-btn:focus-visible,
+.site-theme-switcher .theme-btn:focus-visible{
+  outline:2px solid var(--accent-text);outline-offset:2px;border-radius:999px}
+body.light .site-language-switcher .lang-btn:focus-visible,
+body.light .site-theme-switcher .theme-btn:focus-visible{outline-color:#7a5c2e}
+/* Sliding pill sits inside the 3px capsule padding */
+.seg-pill{top:3px;height:calc(100% - 6px);border-radius:999px;
+  background:rgba(201,168,106,.28);
+  box-shadow:inset 0 0 0 1px rgba(201,168,106,.55),inset 0 1px 0 rgba(255,255,255,.18)}
+body.light .seg-pill{background:rgba(154,116,52,.18);
+  box-shadow:inset 0 0 0 1px rgba(122,92,46,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+/* Menu trigger: same glass capsule so header controls harmonise */
+.resumo_fn_right .menu_trigger{
+  padding:9px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(8,28,34,.55);color:#e6eef0;
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+  backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 24px rgba(0,0,0,.22);
+  transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+.resumo_fn_right .menu_trigger:hover{
+  background:rgba(14,42,52,.68);border-color:rgba(201,168,106,.45);color:#fff}
+.resumo_fn_right .menu_trigger:focus-visible{
+  outline:2px solid var(--accent-text);outline-offset:3px;border-radius:999px}
+body.light .resumo_fn_right .menu_trigger{
+  background:rgba(255,255,255,.65);border-color:rgba(20,40,48,.10);color:#22333b;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 24px rgba(20,40,48,.10)}
+body.light .resumo_fn_right .menu_trigger:hover{
+  background:rgba(255,255,255,.85);border-color:rgba(122,92,46,.4)}
+@media(max-width:1040px){
+  .resumo_fn_right .menu_trigger{top:16px;right:16px;padding:8px 14px}
+}
+@media(max-width:768px){
+  .site-header-language{left:16px;top:16px}
+  .site-header-language .site-language-switcher{background:rgba(8,28,34,.55)}
+  body.light .site-header-language .site-language-switcher{background:rgba(255,255,255,.65)}
+  body.light .resumo_fn_right .menu_trigger{
+    background:rgba(255,255,255,.65);border:1px solid rgba(20,40,48,.10)}
+}
