@@ -129,12 +129,12 @@
       year: { en: "Year", de: "Jahr" },
       gallery: { en: "Gallery and media", de: "Galerie und Medien" },
       links: { en: "Links", de: "Links" },
-      related: { en: "Related work", de: "Aehnliche Arbeiten" },
+      related: { en: "Related work", de: "Ähnliche Arbeiten" },
       mediaCount: { en: "media items", de: "Medien" },
-      watch: { en: "Open media", de: "Medium oeffnen" },
+      watch: { en: "Open media", de: "Medium öffnen" },
       download: { en: "Download file", de: "Datei herunterladen" },
-      close: { en: "Close", de: "Schliessen" },
-      previous: { en: "Previous", de: "Zurueck" },
+      close: { en: "Close", de: "Schließen" },
+      previous: { en: "Previous", de: "Zurück" },
       next: { en: "Next", de: "Weiter" },
     },
     items: [
@@ -142,7 +142,7 @@
         slug: "marketpulse-os-saas-product-architecture-and-operations",
         section: "projects",
         categories: ["website-apps"],
-        year: "2025",
+        year: "2025-2026",
         coverImage: archive + "2025/10/Screenshot_21-10-2025_185219_marketpulseos.com_.jpeg",
         title: { en: "MarketpulseOS: SaaS Platform Architecture", de: "MarketpulseOS: SaaS-Plattformarchitektur" },
         kicker: { en: "SaaS platform architecture", de: "SaaS-Plattform-Architektur" },
@@ -154,12 +154,14 @@
           en: [
             "I architected and built MarketpulseOS from the founding stage: a multi-tenant SaaS platform with ERP, CRM, HRM, and POS modules.",
             "The work covered full lifecycle delivery: PHP/CodeIgniter platform development, MySQL tenant isolation, configurable modules, client onboarding, deployment, SSL/DNS configuration, database administration, monitoring, backups, and a companion Flutter app for mobile access.",
-            "Key outcomes: onboarded 5+ business clients and led the Wideoptions Melamine migration from legacy ERP/CRM to MarketpulseOS with zero data loss across 5,000+ records."
+            "Key outcomes: onboarded 5+ business clients and led the Wideoptions Melamine migration from legacy ERP/CRM to MarketpulseOS with zero data loss across 5,000+ records.",
+            "In 2026 the platform gained 11 seeded industry demo instances (factory, logistics, farm, distribution, workshop, events, marketing, real estate, and more) and an AI/MCP connector that exposes CRM tools to AI assistants with scoped permissions."
           ],
           de: [
-            "Ich habe MarketpulseOS ab der Gruendungsphase architektiert und aufgebaut: eine Multi-Tenant-SaaS-Plattform mit ERP-, CRM-, HRM- und POS-Modulen.",
-            "Die Arbeit umfasste den kompletten Lebenszyklus: PHP/CodeIgniter-Plattformentwicklung, MySQL-Tenant-Isolation, konfigurierbare Module, Kunden-Onboarding, Deployment, SSL/DNS-Konfiguration, Datenbank-Administration, Monitoring, Backups und eine Flutter-App fuer mobilen Zugriff.",
-            "Wichtigste Ergebnisse: 5+ Business-Kunden onboarded und die Migration von Wideoptions Melamine von Legacy ERP/CRM zu MarketpulseOS ohne Datenverlust bei 5,000+ Datensaetzen geleitet."
+            "Ich habe MarketpulseOS ab der Gründungsphase architektiert und aufgebaut: eine Multi-Tenant-SaaS-Plattform mit ERP-, CRM-, HRM- und POS-Modulen.",
+            "Die Arbeit umfasste den kompletten Lebenszyklus: PHP/CodeIgniter-Plattformentwicklung, MySQL-Tenant-Isolation, konfigurierbare Module, Kunden-Onboarding, Deployment, SSL/DNS-Konfiguration, Datenbank-Administration, Monitoring, Backups und eine Flutter-App für mobilen Zugriff.",
+            "Wichtigste Ergebnisse: 5+ Business-Kunden onboarded und die Migration von Wideoptions Melamine von Legacy ERP/CRM zu MarketpulseOS ohne Datenverlust bei 5.000+ Datensätzen geleitet.",
+            "2026 erhielt die Plattform 11 Branchen-Demo-Instanzen mit Beispieldaten (Fabrik, Logistik, Farm, Distribution, Werkstatt, Events, Marketing, Immobilien und mehr) sowie einen AI/MCP-Connector, der CRM-Tools mit begrenzten Rechten für KI-Assistenten bereitstellt."
           ],
         },
         role: {
@@ -169,7 +171,7 @@
         stackOrTools: { en: "PHP/CodeIgniter, MySQL, Flutter, Linux, Oracle Cloud, DNS, SSL, monitoring", de: "PHP/CodeIgniter, MySQL, Flutter, Linux, Oracle Cloud, DNS, SSL, Monitoring" },
         outcome: {
           en: "Built a production SaaS platform, onboarded 5+ business clients, and migrated 5,000+ Wideoptions records with zero data loss.",
-          de: "Produktive SaaS-Plattform aufgebaut, 5+ Business-Kunden onboarded und 5,000+ Wideoptions-Datensaetze ohne Datenverlust migriert.",
+          de: "Produktive SaaS-Plattform aufgebaut, 5+ Business-Kunden onboarded und 5.000+ Wideoptions-Datensätze ohne Datenverlust migriert.",
         },
         links: [
           { label: { en: "Qodesystems" }, url: "https://qodesystems.com" },
@@ -179,6 +181,120 @@
           image("2025/10/Screenshot_21-10-2025_185219_marketpulseos.com_.jpeg", "MarketpulseOS public product screen", "Public-facing screen from the MarketpulseOS product site."),
         ],
         relatedItems: ["wideoptions-erp-hrm-crm", "barabara-alerts"],
+      },
+      {
+        slug: "qodepos-pos-saas-kenyan-retail",
+        section: "projects",
+        categories: ["website-apps"],
+        year: "2026",
+        coverImage: "assets/images/qodepos-cover.svg",
+        title: { en: "QodePOS: POS SaaS for Kenyan Retail", de: "QodePOS: POS-SaaS für den kenianischen Einzelhandel" },
+        kicker: { en: "Point-of-sale SaaS", de: "Point-of-Sale-SaaS" },
+        summary: {
+          en: "Multi-tenant POS SaaS - Laravel - Flutter - M-Pesa Daraja - Online shop",
+          de: "Multi-Tenant-POS-SaaS - Laravel - Flutter - M-Pesa Daraja - Online-Shop",
+        },
+        fullDescription: {
+          en: [
+            "QodePOS is a point-of-sale SaaS built for Kenyan retailers: multi-tenant Laravel backend, Flutter mobile app, online shopfront, and plan/module packaging in English and Swahili.",
+            "Payments run through M-Pesa, the catalogue supports product photos, brands and units, and shops can take pickup orders through the online storefront.",
+            "Key outcome: the first retail customer is live with a catalogue of more than 1,500 products, with pricing plans structured for small shops through to larger multi-branch businesses."
+          ],
+          de: [
+            "QodePOS ist eine Point-of-Sale-SaaS für kenianische Händler: Multi-Tenant-Laravel-Backend, Flutter-App, Online-Shop und Paket-/Modul-Struktur auf Englisch und Swahili.",
+            "Zahlungen laufen über M-Pesa, der Katalog unterstützt Produktfotos, Marken und Einheiten, und Geschäfte können Abholbestellungen über den Online-Shop entgegennehmen.",
+            "Wichtigstes Ergebnis: Der erste Einzelhandelskunde ist mit einem Katalog von über 1.500 Produkten live; die Preispakete sind von kleinen Geschäften bis zu größeren Betrieben mit mehreren Filialen strukturiert."
+          ],
+        },
+        role: {
+          en: "Product development, Laravel backend, Flutter app, M-Pesa payments, online shopfront, deployment, and customer onboarding.",
+          de: "Produktentwicklung, Laravel-Backend, Flutter-App, M-Pesa-Zahlungen, Online-Shop, Deployment und Kunden-Onboarding.",
+        },
+        stackOrTools: { en: "Laravel, Flutter, MySQL, M-Pesa Daraja, Linux, multi-tenant SaaS", de: "Laravel, Flutter, MySQL, M-Pesa Daraja, Linux, Multi-Tenant-SaaS" },
+        outcome: {
+          en: "Launched a Kenya-focused POS SaaS and onboarded the first retail customer with a 1,500+ product catalogue.",
+          de: "POS-SaaS für Kenia gestartet und den ersten Einzelhandelskunden mit über 1.500 Produkten onboarded.",
+        },
+        links: [
+          { label: { en: "QodePOS" }, url: "https://pos.qodesystems.com" },
+          { label: { en: "Support knowledge base" }, url: "https://support.qodesystems.com" },
+        ],
+        gallery: [],
+        relatedItems: ["marketpulse-os-saas-product-architecture-and-operations", "qodesystems-restaurant-mpesa"],
+      },
+      {
+        slug: "qodesystems-restaurant-mpesa",
+        section: "projects",
+        categories: ["website-apps"],
+        year: "2026",
+        coverImage: "assets/images/restaurant-mpesa-cover.svg",
+        title: { en: "Qodesystems Restaurant: M-Pesa Integration", de: "Qodesystems Restaurant: M-Pesa-Integration" },
+        kicker: { en: "Restaurant platform payments", de: "Zahlungen für Restaurant-Plattform" },
+        summary: {
+          en: "Restaurant SaaS - Laravel - M-Pesa Daraja STK Push - Per-tenant credentials",
+          de: "Restaurant-SaaS - Laravel - M-Pesa Daraja STK Push - Zugangsdaten pro Mandant",
+        },
+        fullDescription: {
+          en: [
+            "I built a custom M-Pesa Daraja module for the Qodesystems Restaurant platform so restaurants can take mobile-money payments natively instead of through a generic gateway.",
+            "The module handles STK Push for SaaS subscriptions and for customer payments at the point of sale, with per-restaurant encrypted Daraja credentials configured in the same payment-gateway settings as every other gateway.",
+            "The platform itself is localised for East Africa: KES pricing, Kenyan landing content, and East African currencies and phone formats at signup."
+          ],
+          de: [
+            "Ich habe ein eigenes M-Pesa-Daraja-Modul für die Qodesystems-Restaurant-Plattform entwickelt, damit Restaurants Mobile-Money-Zahlungen nativ statt über ein generisches Gateway entgegennehmen können.",
+            "Das Modul verarbeitet STK Push für SaaS-Abonnements und für Kundenzahlungen an der Kasse, mit verschlüsselten Daraja-Zugangsdaten pro Restaurant in denselben Payment-Gateway-Einstellungen wie alle anderen Gateways.",
+            "Die Plattform selbst ist für Ostafrika lokalisiert: KES-Preise, kenianische Landing-Inhalte sowie ostafrikanische Währungen und Telefonformate bei der Registrierung."
+          ],
+        },
+        role: {
+          en: "Laravel module development, Daraja API integration, payment UX in checkout and POS, localisation, and deployment.",
+          de: "Laravel-Modulentwicklung, Daraja-API-Integration, Zahlungs-UX in Checkout und POS, Lokalisierung und Deployment.",
+        },
+        stackOrTools: { en: "Laravel, M-Pesa Daraja API, MySQL, encrypted per-tenant credentials", de: "Laravel, M-Pesa-Daraja-API, MySQL, verschlüsselte Zugangsdaten pro Mandant" },
+        outcome: {
+          en: "M-Pesa payments work end to end for subscriptions and in-restaurant customer payments, tested through the Daraja sandbox flow.",
+          de: "M-Pesa-Zahlungen funktionieren durchgängig für Abonnements und Kundenzahlungen im Restaurant, getestet über den Daraja-Sandbox-Flow.",
+        },
+        links: [
+          { label: { en: "Qodesystems Restaurant" }, url: "https://restaurant.qodesystems.com" },
+        ],
+        gallery: [],
+        relatedItems: ["qodepos-pos-saas-kenyan-retail", "marketpulse-os-saas-product-architecture-and-operations"],
+      },
+      {
+        slug: "infrastructure-automation-operations",
+        section: "projects",
+        categories: ["website-apps"],
+        year: "2026",
+        coverImage: "assets/images/infrastructure-cover.svg",
+        title: { en: "Infrastructure & Automation Operations", de: "Infrastruktur- und Automation-Betrieb" },
+        kicker: { en: "Production operations", de: "Produktionsbetrieb" },
+        summary: {
+          en: "Linux fleet operations - Grafana - n8n - Tailscale - Cloudflare",
+          de: "Linux-Fleet-Betrieb - Grafana - n8n - Tailscale - Cloudflare",
+        },
+        fullDescription: {
+          en: [
+            "I operate the production infrastructure behind the Qodesystems product suite across multiple Linux servers: monitoring and alerting, workflow automation, private networking, DNS, SSL, and backups.",
+            "Fleet health checks, alert triage automation, and scheduled backups run continuously, with least-privilege access for automation tooling and documented incident-response steps."
+          ],
+          de: [
+            "Ich betreibe die Produktionsinfrastruktur hinter der Qodesystems-Produktsuite auf mehreren Linux-Servern: Monitoring und Alerting, Workflow-Automation, privates Netzwerk, DNS, SSL und Backups.",
+            "Fleet-Health-Checks, automatisierte Alert-Triage und geplante Backups laufen kontinuierlich, mit Least-Privilege-Zugriff für Automation-Tooling und dokumentierten Incident-Response-Schritten."
+          ],
+        },
+        role: {
+          en: "Server operations, monitoring, automation, DNS/SSL, backups, and incident response.",
+          de: "Serverbetrieb, Monitoring, Automation, DNS/SSL, Backups und Incident Response.",
+        },
+        stackOrTools: { en: "Linux, Grafana, n8n, Tailscale, Cloudflare, monitoring, backups", de: "Linux, Grafana, n8n, Tailscale, Cloudflare, Monitoring, Backups" },
+        outcome: {
+          en: "Production services stay observable and recoverable, with automated checks instead of manual server watching.",
+          de: "Produktionsdienste bleiben beobachtbar und wiederherstellbar, mit automatisierten Checks statt manueller Serverbeobachtung.",
+        },
+        links: [],
+        gallery: [],
+        relatedItems: ["marketpulse-os-saas-product-architecture-and-operations", "qodepos-pos-saas-kenyan-retail"],
       },
       {
         slug: "wideoptions-erp-hrm-crm",
@@ -196,9 +312,9 @@
             "Key outcomes: scaled to 700+ customers and migrated 5,000+ records from manual and legacy processes with zero data loss."
           ],
           de: [
-            "Ich habe die erste ERP/CRM von Wideoptions von Grund auf aufgebaut, um fragmentierte Ablaeufe zu ersetzen: Kunden-Management, Vertrieb, Inventar, Fertigungs-Workflows und HR-Module.",
-            "Das React-Frontend bediente den taeglichen Betrieb fuer 50+ Mitarbeiter. Das Node.js-Backend verwaltete Business-Logik, Datenverarbeitung, rollenbasierte Zugriffe und Integrationen. Ich habe auch die Produktions-Umgebung deployed und betrieben.",
-            "Wichtigste Ergebnisse: auf 700+ Kunden skaliert und 5,000+ Datensaetze aus manuellen und alten Prozessen ohne Datenverlust migriert."
+            "Ich habe die erste ERP/CRM von Wideoptions von Grund auf aufgebaut, um fragmentierte Abläufe zu ersetzen: Kunden-Management, Vertrieb, Inventar, Fertigungs-Workflows und HR-Module.",
+            "Das React-Frontend bediente den täglichen Betrieb für 50+ Mitarbeiter. Das Node.js-Backend verwaltete Business-Logik, Datenverarbeitung, rollenbasierte Zugriffe und Integrationen. Ich habe auch die Produktions-Umgebung deployed und betrieben.",
+            "Wichtigste Ergebnisse: auf 700+ Kunden skaliert und 5.000+ Datensätze aus manuellen und alten Prozessen ohne Datenverlust migriert."
           ],
         },
         role: {
@@ -208,7 +324,7 @@
         stackOrTools: { en: "Node.js, React, MySQL, ERP, CRM, HRM, production support", de: "Node.js, React, MySQL, ERP, CRM, HRM, Produktions-Support" },
         outcome: {
           en: "Built the internal ERP/CRM platform, scaled it for daily staff use, then coordinated the transition to MarketpulseOS while preserving data and workflows.",
-          de: "Interne ERP/CRM-Plattform aufgebaut, fuer taegliche Mitarbeitenden-Nutzung skaliert und danach die Transition zu MarketpulseOS mit Daten- und Workflow-Erhalt koordiniert.",
+          de: "Interne ERP/CRM-Plattform aufgebaut, für tägliche Mitarbeitenden-Nutzung skaliert und danach die Transition zu MarketpulseOS mit Daten- und Workflow-Erhalt koordiniert.",
         },
         links: [
           { label: { en: "Brand guide PDF" }, url: archive + "2025/06/WIDE-OPTIONS-BRANDGUIDE.pdf" },
@@ -244,13 +360,13 @@
             "Published to app stores. The live backend handles operational coordination and the API layer."
           ],
           de: [
-            "Neubau eines Road-Safety-Konzepts von einfacher HTML-Seite zu vollstaendigem Produkt: Android- und iOS-Apps mit Flutter, Laravel-Backend fuer Reporting-Workflows und Next.js-Web-Frontend.",
-            "Veroeffentlicht in den App Stores. Das Live-Backend verwaltet operative Koordination und API-Layer."
+            "Neubau eines Road-Safety-Konzepts von einfacher HTML-Seite zu vollständigem Produkt: Android- und iOS-Apps mit Flutter, Laravel-Backend für Reporting-Workflows und Next.js-Web-Frontend.",
+            "Veröffentlicht in den App Stores. Das Live-Backend verwaltet operative Koordination und API-Layer."
           ],
         },
         role: { en: "Mobile app delivery, Laravel backend, API workflow, and Next.js frontend.", de: "Mobile-App-Entwicklung, Laravel-Backend, API-Workflow und Next.js-Frontend." },
         stackOrTools: { en: "Flutter, Laravel, Next.js, REST APIs", de: "Flutter, Laravel, Next.js, REST APIs" },
-        outcome: { en: "Turned an early web concept into a published mobile product with a live backend.", de: "Fruehes Web-Konzept in ein veroeffentlichtes Mobile-Produkt mit Live-Backend verwandelt." },
+        outcome: { en: "Turned an early web concept into a published mobile product with a live backend.", de: "Frühes Web-Konzept in ein veröffentlichtes Mobile-Produkt mit Live-Backend verwandelt." },
         links: [
           { label: { en: "Google Play" }, url: "https://play.google.com/store/search?q=barabara%20alerts&c=apps" },
         ],
@@ -272,13 +388,13 @@
             "I built this in 2023 and continue to maintain it. The backend provides a stable API surface for the mobile apps; the storefront handles direct customer ordering."
           ],
           de: [
-            "API-gesteuerte Commerce-Plattform fuer Getraenke-Retail: Laravel-Backend mit Flutter-Begleit-Apps fuer Android und iOS.",
-            "Ich habe dies 2023 aufgebaut und betreue es weiter. Das Backend liefert eine stabile API-Oberflaeche fuer die Mobile Apps; der Storefront verwaltet direkte Kunden-Bestellungen."
+            "API-gesteuerte Commerce-Plattform für Getränke-Retail: Laravel-Backend mit Flutter-Begleit-Apps für Android und iOS.",
+            "Ich habe dies 2023 aufgebaut und betreue es weiter. Das Backend liefert eine stabile API-Oberfläche für die Mobile Apps; der Storefront verwaltet direkte Kunden-Bestellungen."
           ],
         },
         role: { en: "Laravel backend, Flutter mobile apps, REST API, storefront delivery, hosting, and maintenance.", de: "Laravel-Backend, Flutter-Mobile-Apps, REST API, Storefront, Hosting und Wartung." },
         stackOrTools: { en: "Laravel, Flutter, REST API, e-commerce, hosting", de: "Laravel, Flutter, REST API, E-Commerce, Hosting" },
-        outcome: { en: "Built and maintain an API-backed commerce platform with web and mobile ordering paths.", de: "API-gestuetzte Commerce-Plattform mit Web- und Mobile-Bestellwegen gebaut und betreut." },
+        outcome: { en: "Built and maintain an API-backed commerce platform with web and mobile ordering paths.", de: "API-gestützte Commerce-Plattform mit Web- und Mobile-Bestellwegen gebaut und betreut." },
         links: [
           { label: { en: "Visit website" }, url: "https://lockdownice.com/" },
           { label: { en: "Android app" }, url: "https://play.google.com/store/apps/details?id=com.studio360.lockdownice" },
@@ -304,13 +420,13 @@
             "The calculator directly supports enquiries and sales, making the site more useful than a static brochure."
           ],
           de: [
-            "Boutique-Baeckerei-Website mit interaktivem Kuchen-Kosten-Rechner: Gaeste-Anzahl, Etagen, Anlass, Geschmack und optionale Toppings.",
-            "Der Rechner unterstuetzt Anfragen und Verkaeufe direkt und macht die Website nuetzlicher als eine statische Broschuere."
+            "Boutique-Bäckerei-Website mit interaktivem Kuchen-Kosten-Rechner: Gäste-Anzahl, Etagen, Anlass, Geschmack und optionale Toppings.",
+            "Der Rechner unterstützt Anfragen und Verkäufe direkt und macht die Website nützlicher als eine statische Broschüre."
           ],
         },
         role: { en: "WordPress development, calculator implementation, responsive front-end support, and client delivery.", de: "WordPress-Entwicklung, Rechner-Implementierung, responsives Frontend und Kundenlieferung." },
         stackOrTools: { en: "WordPress, PHP, front-end implementation, custom calculator workflow", de: "WordPress, PHP, Frontend, Custom-Calculator-Workflow" },
-        outcome: { en: "Delivered a business website with an interactive pricing workflow for customer enquiries.", de: "Business-Website mit interaktivem Preis-Workflow fuer Kundenanfragen geliefert." },
+        outcome: { en: "Delivered a business website with an interactive pricing workflow for customer enquiries.", de: "Business-Website mit interaktivem Preis-Workflow für Kundenanfragen geliefert." },
         links: [
           { label: { en: "Live website" }, url: "https://kritiplacejoint.com/" },
         ],

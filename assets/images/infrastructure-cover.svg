@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Infrastructure cover</title>
+  <desc id="desc">Text-based cover artwork for the Infrastructure project. Placeholder cover to be replaced with product screenshots.</desc>
+  <rect width="1200" height="800" fill="#0f172a"/>
+  <rect x="110" y="120" width="980" height="560" rx="32" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)"/>
+  <rect x="170" y="188" width="84" height="84" rx="20" fill="#2563eb"/>
+  <text x="285" y="245" fill="#e2e8f0" font-family="Arial, Helvetica, sans-serif" font-size="30" letter-spacing="4">PRODUCTION OPERATIONS</text>
+  <text x="170" y="430" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="80" font-weight="700">Infrastructure</text>
+  <text x="170" y="500" fill="#e2e8f0" font-family="Arial, Helvetica, sans-serif" font-size="34">Linux · Grafana · n8n · Tailscale · Cloudflare</text>
+</svg>
