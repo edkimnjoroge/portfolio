@@ -121,15 +121,28 @@
     }
     var geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    var light = document.body.classList.contains("light");
-    var points = new THREE.Points(geo, new THREE.PointsMaterial({
-      color: light ? 0x7a5c2e : 0xc9a86a, size: 0.09, transparent: true, opacity: 0.85
-    }));
+    /* Light theme needs darker, more opaque marks to read on white; dark
+       theme keeps the softer gold/teal. Recolour live on theme toggle. */
+    var pointMat = new THREE.PointsMaterial({ transparent: true });
+    var wireMat = new THREE.LineBasicMaterial({ transparent: true });
+    function applyTheme() {
+      var light = document.body.classList.contains("light");
+      pointMat.color.setHex(light ? 0x8a6420 : 0xc9a86a);
+      pointMat.size = light ? 0.13 : 0.09;
+      pointMat.opacity = light ? 0.95 : 0.85;
+      wireMat.color.setHex(light ? 0x0f4353 : 0x3f7d8c);
+      wireMat.opacity = light ? 0.55 : 0.35;
+    }
+    applyTheme();
+    document.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest(".theme-btn")) setTimeout(applyTheme, 60);
+    });
+    var points = new THREE.Points(geo, pointMat);
     scene.add(points);
 
     var wire = new THREE.LineSegments(
       new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(4.6, 1)),
-      new THREE.LineBasicMaterial({ color: light ? 0x164956 : 0x3f7d8c, transparent: true, opacity: 0.35 })
+      wireMat
     );
     wire.position.set(6.5, 1.5, -2);
     scene.add(wire);

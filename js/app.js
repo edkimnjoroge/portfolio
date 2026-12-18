@@ -359,7 +359,7 @@
         "</div>" +
         '<div class="title_holder">' +
           "<p>" + escapeHtml(categoryLabel) + "</p>" +
-          '<h3><a href="#">' + escapeHtml(title) + "</a></h3>" +
+          '<h3><a href="#" title="' + escapeHtml(title) + '" aria-label="' + escapeHtml(title) + '">' + escapeHtml(title) + "</a></h3>" +
         "</div>" +
         '<div class="fn__hidden">' + buildPortfolioModal(item, lang) + "</div>" +
       "</div>"

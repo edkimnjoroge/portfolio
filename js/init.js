@@ -492,7 +492,7 @@
 			var wrapper 	= $('.resumo_fn_wrapper');
 			var navFooter	= $('.resumo_fn_navigation .nav_footer');
 			var navLi		= $('#nav ul li');
-			var speed		= 200, transitionTime = 700;
+			var speed		= 60, transitionTime = 120;
 			var summary		= (navLi.length+1)*speed + transitionTime;
 			opener.on('click',function(){
 				wrapper.addClass('nav-opened');
