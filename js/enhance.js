@@ -195,26 +195,7 @@
   }
 
 
-  /* ---------- Carousel width refresh on layout shift ----------
-     Body.scrolled widens the left column (56% -> 68%) with a .5s transition;
-     Owl caches stage width at init, leaving a stale-width peek/clip. Refresh
-     after the transition whenever the class toggles. */
-  function initCarouselRefresh() {
-    if (!window.jQuery || !("MutationObserver" in window)) return;
-    var timer = null, wasScrolled = document.body.classList.contains("scrolled");
-    new MutationObserver(function () {
-      var isScrolled = document.body.classList.contains("scrolled");
-      if (isScrolled === wasScrolled) return;
-      wasScrolled = isScrolled;
-      clearTimeout(timer);
-      timer = setTimeout(function () {
-        var $c = window.jQuery("#portfolio-carousel");
-        if ($c.hasClass("owl-loaded")) $c.trigger("refresh.owl.carousel");
-      }, 560);
-    }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  }
-
-  function init() { initCarouselRefresh(); initReveal(); initNavHighlight(); initBackToTop(); initTyping(); initHero(); }
+  function init() { initReveal(); initNavHighlight(); initBackToTop(); initTyping(); initHero(); }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else { init(); }

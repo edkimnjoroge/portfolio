@@ -27,22 +27,36 @@ body.light .hero-canvas-wrap{opacity:.62}
 #portfolio .portfolio-carousel .modal_item:hover,
 #portfolio .portfolio-carousel .modal_item:focus-within{transform:translateY(-6px)}
 #portfolio .title_holder h3{overflow-wrap:break-word}
-/* No peek card (Round 4): .container.noright had padding-right:0, so the
-   carousel ran flush to the fixed profile-panel divider and the next card
-   hard-clipped there (mask fade did not render over the panel boundary).
-   Restore the standard right gutter so exactly the visible 1/2/3 full cards
-   fit inside the content area; stage clips cleanly at the gutter. */
+/* Round 5: portfolio is a CSS scroll-snap row, not Owl Carousel.
+   Grid auto-columns are fractions of the LIVE container width, so exactly
+   3 (or 2/1) full cards fit at rest regardless of the scrolled column
+   transition; the next card is fully off-canvas until scrolled to.
+   Container keeps the standard 12% right gutter, ending well before the
+   fixed profile panel. No autoplay, so no misclicks. */
 #portfolio .container.noright{padding-right:12%}
+@media(max-width:1040px){#portfolio .container.noright{padding-right:20px}}
 @media(max-width:480px){#portfolio .container.noright{padding-right:10px}}
-#portfolio .owl-stage-outer{overflow:hidden;-webkit-mask-image:none;mask-image:none}
+#portfolio .portfolio-track{
+  display:grid;grid-auto-flow:column;gap:16px;
+  grid-auto-columns:calc((100% - 32px)/3);
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  scrollbar-width:none;-ms-overflow-style:none;
+  padding:6px 0 10px; /* room for hover lift + shadow */
+}
+#portfolio .portfolio-track::-webkit-scrollbar{display:none}
+@media(max-width:1399px){#portfolio .portfolio-track{grid-auto-columns:calc((100% - 16px)/2)}}
+@media(max-width:699px){#portfolio .portfolio-track{grid-auto-columns:100%}}
+#portfolio .portfolio-track .modal_item{scroll-snap-align:start;min-width:0;width:auto}
 #portfolio .portfolio-carousel .title_holder h3 a{
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
   overflow:hidden;text-overflow:ellipsis}
-#portfolio .owl-dots{margin-top:18px;text-align:center}
-#portfolio .owl-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);margin:0 5px;border:none;padding:0;cursor:pointer}
-#portfolio .owl-dot.active{background:var(--accent-text)}
-body.light #portfolio .owl-dot{background:rgba(0,0,0,.25)}
-body.light #portfolio .owl-dot.active{background:#7a5c2e}
+#portfolio .portfolio-dots{margin-top:14px;text-align:center}
+#portfolio .portfolio-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);margin:0 5px;border:none;padding:0;cursor:pointer}
+#portfolio .portfolio-dot.active{background:var(--accent-text)}
+body.light #portfolio .portfolio-dot{background:rgba(0,0,0,.25)}
+body.light #portfolio .portfolio-dot.active{background:#7a5c2e}
+@media (prefers-reduced-motion: reduce){#portfolio .portfolio-track{scroll-behavior:auto}}
 .carousel-skeleton{display:flex;gap:16px}
 .carousel-skeleton span{flex:1;aspect-ratio:1;border-radius:6px;background:rgba(255,255,255,.06);animation:skeleton-pulse 1.4s ease-in-out infinite}
 @keyframes skeleton-pulse{0%,100%{opacity:.5}50%{opacity:1}}

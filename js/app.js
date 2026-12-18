@@ -681,59 +681,64 @@
   /* ---------- PORTFOLIO CAROUSEL REBUILD ---------- */
 
   function rebuildPortfolioCarousel(lang) {
+    /* Round 5: Owl Carousel replaced with a CSS scroll-snap row.
+       Owl (autoplay:true, loop:true, margin:16, stagePadding:0, items 1/2/3)
+       kept showing a partial peek card: loop clones + stage width cached
+       before the body.scrolled 56%->68% column transition meant the stage
+       never matched the visible content width, and autoplay caused misclicks.
+       Scroll-snap grid columns are sized from the live container width, so
+       exactly 1/2/3 full cards are visible at rest, always. No autoplay. */
     var items = getFilteredPortfolioItems();
+    var track = document.getElementById("portfolio-carousel");
+    if (!track) return;
+    track.setAttribute("data-count", String(items.length));
+    var html = "";
+    for (var i = 0; i < items.length; i++) html += buildPortfolioCard(items[i], i + 1, lang);
+    track.innerHTML = html;
+    track.scrollLeft = 0;
+    applyBackgroundImages(track);
 
-    var carouselContainer = document.getElementById("portfolio-carousel");
-    if (!carouselContainer) return;
-
-    var $carousel = $(carouselContainer);
-
-    // Destroy existing Owl Carousel if active
-    if ($carousel.hasClass("owl-loaded")) {
-      $carousel.trigger("destroy.owl.carousel");
-      $carousel.html("");
-      $carousel.removeClass("owl-loaded owl-drag owl-responsive owl-hidden");
+    var parent = track.closest("#portfolio");
+    var prev = parent.querySelector(".my__nav .prev");
+    var next = parent.querySelector(".my__nav .next");
+    var dotsHost = parent.querySelector(".portfolio-dots");
+    function pageStep() { return track.clientWidth + 16; } /* width + gap */
+    function perPage() {
+      var w = window.innerWidth;
+      return w < 700 ? 1 : (w < 1400 ? 2 : 3);
     }
-
-    carouselContainer.setAttribute("data-count", String(items.length));
-
-    var carouselHtml = "";
-    for (var i = 0; i < items.length; i++) {
-      carouselHtml += buildPortfolioCard(items[i], i + 1, lang);
+    function pageCount() { return Math.max(1, Math.ceil(items.length / perPage())); }
+    function currentPage() {
+      return Math.min(pageCount() - 1, Math.round(track.scrollLeft / pageStep()));
     }
-
-    carouselContainer.innerHTML = carouselHtml;
-    applyBackgroundImages(carouselContainer);
-
-    var loopEnabled = items.length > 1;
-    $carousel.owlCarousel({
-      autoplay: true,
-      autoplayTimeout: 6000,
-      autoplayHoverPause: true,
-      smartSpeed: 700,
-      margin: 16,
-      stagePadding: 0,
-      nav: false,
-      loop: loopEnabled,
-      autoWidth: false,
-      items: 3,
-      dots: true,
-      responsive: {
-        0: { items: 1 },
-        560: { items: 2 },
-        1100: { items: 3 }
+    function goTo(page) {
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      track.scrollTo({ left: page * pageStep(), behavior: reduced ? "auto" : "smooth" });
+    }
+    function renderDots() {
+      if (!dotsHost) return;
+      var n = pageCount(), cur = currentPage(), d = "";
+      for (var j = 0; j < n; j++) {
+        d += '<button type="button" class="portfolio-dot' + (j === cur ? " active" : "") +
+          '" data-page="' + j + '" aria-label="Projects page ' + (j + 1) + ' of ' + n + '"></button>';
       }
-    });
-    $carousel.off("focusin.portfolioPause focusout.portfolioPause")
-      .on("focusin.portfolioPause", function () { $carousel.trigger("stop.owl.autoplay"); })
-      .on("focusout.portfolioPause", function () { $carousel.trigger("play.owl.autoplay", [6000]); });
-
-    var parent = $carousel.closest("#portfolio");
-    var prev = parent.find(".my__nav .prev");
-    var next = parent.find(".my__nav .next");
-    prev.off("click").on("click", function () { $carousel.trigger("prev.owl"); return false; });
-    next.off("click").on("click", function () { $carousel.trigger("next.owl"); return false; });
-
+      dotsHost.innerHTML = n > 1 ? d : "";
+      dotsHost.querySelectorAll(".portfolio-dot").forEach(function (btn) {
+        btn.addEventListener("click", function () { goTo(Number(btn.getAttribute("data-page"))); });
+      });
+    }
+    if (prev) prev.onclick = function () { goTo(Math.max(0, currentPage() - 1)); return false; };
+    if (next) next.onclick = function () { goTo(Math.min(pageCount() - 1, currentPage() + 1)); return false; };
+    track.onscroll = function () {
+      window.clearTimeout(track._dotTimer);
+      track._dotTimer = window.setTimeout(renderDots, 80);
+    };
+    window.clearTimeout(window._portfolioResizeTimer);
+    window.onresize = function () {
+      window.clearTimeout(window._portfolioResizeTimer);
+      window._portfolioResizeTimer = window.setTimeout(renderDots, 150);
+    };
+    renderDots();
     bindModalTriggers();
   }
 
