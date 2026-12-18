@@ -1,10 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
   <title id="title">QodePOS cover</title>
-  <desc id="desc">Text-based cover artwork for the QodePOS project. Placeholder cover to be replaced with product screenshots.</desc>
-  <rect width="1200" height="800" fill="#0f241a"/>
-  <rect x="110" y="120" width="980" height="560" rx="32" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)"/>
-  <rect x="170" y="188" width="84" height="84" rx="20" fill="#00a651"/>
-  <text x="285" y="245" fill="#e2e8f0" font-family="Arial, Helvetica, sans-serif" font-size="30" letter-spacing="4">POINT-OF-SALE SAAS</text>
-  <text x="170" y="430" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="80" font-weight="700">QodePOS</text>
-  <text x="170" y="500" fill="#e2e8f0" font-family="Arial, Helvetica, sans-serif" font-size="34">Laravel · Flutter · M-Pesa Daraja · Online shop</text>
+  <desc id="desc">Cover artwork for the QodePOS point-of-sale SaaS project. Placeholder cover artwork to be replaced with product screenshots.</desc>
+  <rect width="1200" height="800" fill="#0c2b21"/>
+  <circle cx="1030" cy="110" r="260" fill="rgba(255,255,255,0.05)"/>
+  <circle cx="120" cy="730" r="200" fill="rgba(255,255,255,0.04)"/>
+  <rect x="90" y="100" width="1020" height="600" rx="28" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.22)"/>
+  <rect x="90" y="100" width="1020" height="64" rx="28" fill="rgba(255,255,255,0.06)"/>
+  <circle cx="140" cy="132" r="9" fill="#00a651"/><circle cx="172" cy="132" r="9" fill="rgba(255,255,255,0.35)"/><circle cx="204" cy="132" r="9" fill="rgba(255,255,255,0.2)"/>
+  <rect x="150" y="230" width="72" height="72" rx="18" fill="#00a651"/>
+  <path d="M172 266h28M186 252v28" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <text x="248" y="278" fill="#cbd5e1" font-family="Arial, Helvetica, sans-serif" font-size="27" letter-spacing="5">POINT-OF-SALE SAAS</text>
+  <text x="150" y="430" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700">QodePOS</text>
+  <text x="150" y="492" fill="#dbe4ea" font-family="Arial, Helvetica, sans-serif" font-size="31">Laravel · Flutter · M-Pesa Daraja</text>
+  <rect x="150" y="545" width="150" height="6" rx="3" fill="#00a651"/>
+  <circle cx="720" cy="250" r="7" fill="#00a651" opacity="0.45"/><circle cx="810" cy="250" r="7" fill="#00a651" opacity="0.6"/><circle cx="900" cy="250" r="7" fill="#00a651" opacity="0.75"/><circle cx="990" cy="250" r="7" fill="#00a651" opacity="0.8999999999999999"/><rect x="700" y="300" width="300" height="26" rx="13" fill="rgba(255,255,255,0.28)"/><rect x="700" y="364" width="230" height="26" rx="13" fill="rgba(255,255,255,0.2)"/><rect x="700" y="428" width="340" height="26" rx="13" fill="rgba(255,255,255,0.14)"/>
 </svg>

@@ -1,0 +1,70 @@
+/* Round 2 UI polish — draft branch. Palette stays teal/gold, no gradients. */
+:root{--accent-text:#c9a86a;--body-text:#b7c5c9}
+body{color:var(--body-text)}
+body.light{color:#4d4d4d}
+.resumo_fn_main_title .subtitle{color:var(--accent-text)}
+body.light .resumo_fn_main_title .subtitle{color:#7a5c2e}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:24px}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--accent-text);outline-offset:3px;border-radius:2px}
+body.light a:focus-visible,body.light button:focus-visible{outline-color:#7a5c2e}
+
+/* Hero 3D canvas sits behind text, never intercepts input */
+#home{position:relative;isolation:isolate}
+.hero-canvas-wrap{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:.55}
+body.light .hero-canvas-wrap{opacity:.28}
+.hero-canvas-wrap canvas{display:block;width:100%;height:100%}
+
+/* Reveal on scroll (JS adds .reveal; reduced motion shows instantly) */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.is-visible{opacity:1;transform:none}
+
+/* Project cards: lift + cover zoom, titles never clipped by card edge */
+#portfolio .portfolio-carousel .modal_item{width:auto;transition:transform .35s ease}
+#portfolio .portfolio-carousel .modal_item:hover,
+#portfolio .portfolio-carousel .modal_item:focus-within{transform:translateY(-6px)}
+#portfolio .title_holder h3{overflow-wrap:break-word}
+#portfolio .owl-dots{margin-top:18px;text-align:center}
+#portfolio .owl-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);margin:0 5px;border:none;padding:0;cursor:pointer}
+#portfolio .owl-dot.active{background:var(--accent-text)}
+body.light #portfolio .owl-dot{background:rgba(0,0,0,.25)}
+body.light #portfolio .owl-dot.active{background:#7a5c2e}
+.carousel-skeleton{display:flex;gap:16px}
+.carousel-skeleton span{flex:1;aspect-ratio:1;border-radius:6px;background:rgba(255,255,255,.06);animation:skeleton-pulse 1.4s ease-in-out infinite}
+@keyframes skeleton-pulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* Nav active-section highlight */
+#nav ul li a.active{color:var(--accent-text)}
+body.light #nav ul li a.active{color:#7a5c2e}
+
+/* Language / theme toggle affordances */
+.site-language-switcher .lang-btn,.site-theme-switcher .theme-btn{min-height:32px;padding:6px 2px}
+.site-language-switcher .lang-btn.active,.site-theme-switcher .theme-btn.active{color:var(--accent-text);border-bottom-color:var(--accent-text)}
+
+/* Right-panel typing line: one line, brackets stay inline */
+.resumo_fn_right .title_holder h3{font-size:clamp(20px,2.2vw,30px);min-height:1.3em}
+.animated_title{display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;padding:0 22px}
+.animated_title:before{right:0;top:0;bottom:auto}
+.animated_title:after{left:0}
+.typed-cursor{display:inline-block;width:2px;height:.95em;background:var(--accent-text);margin-left:3px;vertical-align:-.12em;animation:skeleton-pulse 1s steps(1) infinite}
+
+/* Tighten the long tail below Contact */
+#contact{padding-bottom:90px}
+@media(max-width:1040px){#contact{padding-bottom:70px}}
+
+/* Back to top */
+#back-to-top{position:fixed;right:20px;bottom:20px;z-index:60;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.25);background:rgba(9,45,56,.88);color:#fff;font-size:20px;cursor:pointer;
+  opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;transform:translateY(8px)}
+#back-to-top.is-visible{opacity:1;pointer-events:auto;transform:none}
+body.light #back-to-top{background:rgba(255,255,255,.92);color:#222;border-color:rgba(0,0,0,.2)}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .carousel-skeleton span,.typed-cursor,.animated_title:before,.animated_title:after{animation:none}
+  #portfolio .portfolio-carousel .modal_item,#portfolio .portfolio-carousel .abs_img{transition:none}
+}

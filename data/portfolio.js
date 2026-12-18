@@ -117,8 +117,8 @@
   window.portfolioData = {
     filters: [
       { key: "all", label: { en: "All", de: "Alle" } },
-      { key: "website-apps", label: { en: "Website & Apps", de: "Websites & Apps" } },
-      { key: "three-d-motion", label: { en: "3D & Motion Graphics", de: "3D & Motion Graphics" } },
+      { key: "website-apps", label: { en: "Website & Apps", de: "Webanwendungen & Apps" } },
+      { key: "three-d-motion", label: { en: "3D & Motion Graphics", de: "3D & Motion-Design" } },
     ],
     labels: {
       browse: { en: "Browse portfolio", de: "Portfolio durchsuchen" },
@@ -131,6 +131,7 @@
       links: { en: "Links", de: "Links" },
       related: { en: "Related work", de: "Ähnliche Arbeiten" },
       mediaCount: { en: "media items", de: "Medien" },
+      mediaCountOne: { en: "media item", de: "Medium" },
       watch: { en: "Open media", de: "Medium öffnen" },
       download: { en: "Download file", de: "Datei herunterladen" },
       close: { en: "Close", de: "Schließen" },
@@ -144,7 +145,7 @@
         categories: ["website-apps"],
         year: "2025-2026",
         coverImage: archive + "2025/10/Screenshot_21-10-2025_185219_marketpulseos.com_.jpeg",
-        title: { en: "MarketpulseOS: SaaS Platform Architecture", de: "MarketpulseOS: SaaS-Plattformarchitektur" },
+        title: { en: "MarketPulseOS: SaaS Platform Architecture", de: "MarketPulseOS: SaaS-Plattformarchitektur" },
         kicker: { en: "SaaS platform architecture", de: "SaaS-Plattform-Architektur" },
         summary: {
           en: "SaaS Platform Architecture - PHP/CodeIgniter - MySQL - Flutter - Linux - Oracle Cloud",
@@ -152,15 +153,15 @@
         },
         fullDescription: {
           en: [
-            "I architected and built MarketpulseOS from the founding stage: a multi-tenant SaaS platform with ERP, CRM, HRM, and POS modules.",
+            "I architected and built MarketPulseOS from the founding stage: a multi-tenant SaaS platform with ERP, CRM, HRM, and POS modules.",
             "The work covered full lifecycle delivery: PHP/CodeIgniter platform development, MySQL tenant isolation, configurable modules, client onboarding, deployment, SSL/DNS configuration, database administration, monitoring, backups, and a companion Flutter app for mobile access.",
-            "Key outcomes: onboarded 5+ business clients and led the Wideoptions Melamine migration from legacy ERP/CRM to MarketpulseOS with zero data loss across 5,000+ records.",
+            "Key outcomes: onboarded 5+ business clients and led the Wideoptions Melamine migration from legacy ERP/CRM to MarketPulseOS with zero data loss across 5,000+ records.",
             "In 2026 the platform gained 11 seeded industry demo instances (factory, logistics, farm, distribution, workshop, events, marketing, real estate, and more) and an AI/MCP connector that exposes CRM tools to AI assistants with scoped permissions."
           ],
           de: [
-            "Ich habe MarketpulseOS ab der Gründungsphase architektiert und aufgebaut: eine Multi-Tenant-SaaS-Plattform mit ERP-, CRM-, HRM- und POS-Modulen.",
+            "Ich habe MarketPulseOS ab der Gründungsphase konzipiert und aufgebaut: eine Multi-Tenant-SaaS-Plattform mit ERP-, CRM-, HRM- und POS-Modulen.",
             "Die Arbeit umfasste den kompletten Lebenszyklus: PHP/CodeIgniter-Plattformentwicklung, MySQL-Tenant-Isolation, konfigurierbare Module, Kunden-Onboarding, Deployment, SSL/DNS-Konfiguration, Datenbank-Administration, Monitoring, Backups und eine Flutter-App für mobilen Zugriff.",
-            "Wichtigste Ergebnisse: 5+ Business-Kunden onboarded und die Migration von Wideoptions Melamine von Legacy ERP/CRM zu MarketpulseOS ohne Datenverlust bei 5.000+ Datensätzen geleitet.",
+            "Wichtigste Ergebnisse: 5+ Business-Kunden onboarded und die Migration von Wideoptions Melamine von Legacy ERP/CRM zu MarketPulseOS ohne Datenverlust bei 5.000+ Datensätzen geleitet.",
             "2026 erhielt die Plattform 11 Branchen-Demo-Instanzen mit Beispieldaten (Fabrik, Logistik, Farm, Distribution, Werkstatt, Events, Marketing, Immobilien und mehr) sowie einen AI/MCP-Connector, der CRM-Tools mit begrenzten Rechten für KI-Assistenten bereitstellt."
           ],
         },
@@ -175,10 +176,10 @@
         },
         links: [
           { label: { en: "Qodesystems" }, url: "https://qodesystems.com" },
-          { label: { en: "Live demo" }, url: "https://demo.marketpulseos.com" },
+          { label: { en: "Live demo", de: "Live-Demo" }, url: "https://demo.marketpulseos.com" },
         ],
         gallery: [
-          image("2025/10/Screenshot_21-10-2025_185219_marketpulseos.com_.jpeg", "MarketpulseOS public product screen", "Public-facing screen from the MarketpulseOS product site."),
+          image("2025/10/Screenshot_21-10-2025_185219_marketpulseos.com_.jpeg", "MarketPulseOS public product screen", "Public-facing screen from the MarketPulseOS product site."),
         ],
         relatedItems: ["wideoptions-erp-hrm-crm", "barabara-alerts"],
       },
@@ -217,7 +218,7 @@
         },
         links: [
           { label: { en: "QodePOS" }, url: "https://pos.qodesystems.com" },
-          { label: { en: "Support knowledge base" }, url: "https://support.qodesystems.com" },
+          { label: { en: "Support knowledge base", de: "Support-Wissensdatenbank" }, url: "https://support.qodesystems.com" },
         ],
         gallery: [],
         relatedItems: ["marketpulse-os-saas-product-architecture-and-operations", "qodesystems-restaurant-mpesa"],
@@ -323,11 +324,11 @@
         },
         stackOrTools: { en: "Node.js, React, MySQL, ERP, CRM, HRM, production support", de: "Node.js, React, MySQL, ERP, CRM, HRM, Produktions-Support" },
         outcome: {
-          en: "Built the internal ERP/CRM platform, scaled it for daily staff use, then coordinated the transition to MarketpulseOS while preserving data and workflows.",
-          de: "Interne ERP/CRM-Plattform aufgebaut, für tägliche Mitarbeitenden-Nutzung skaliert und danach die Transition zu MarketpulseOS mit Daten- und Workflow-Erhalt koordiniert.",
+          en: "Built the internal ERP/CRM platform, scaled it for daily staff use, then coordinated the transition to MarketPulseOS while preserving data and workflows.",
+          de: "Interne ERP/CRM-Plattform aufgebaut, für tägliche Mitarbeitenden-Nutzung skaliert und danach die Transition zu MarketPulseOS mit Daten- und Workflow-Erhalt koordiniert.",
         },
         links: [
-          { label: { en: "Brand guide PDF" }, url: archive + "2025/06/WIDE-OPTIONS-BRANDGUIDE.pdf" },
+          { label: { en: "Brand guide PDF", de: "Markenleitfaden (PDF)" }, url: archive + "2025/06/WIDE-OPTIONS-BRANDGUIDE.pdf" },
         ],
         gallery: [
           image("2025/06/Screenshot-2025-06-24-014136.jpg", "WideOptions ERP overview screen", "Overview screen introducing the ERP platform."),
@@ -396,9 +397,9 @@
         stackOrTools: { en: "Laravel, Flutter, REST API, e-commerce, hosting", de: "Laravel, Flutter, REST API, E-Commerce, Hosting" },
         outcome: { en: "Built and maintain an API-backed commerce platform with web and mobile ordering paths.", de: "API-gestützte Commerce-Plattform mit Web- und Mobile-Bestellwegen gebaut und betreut." },
         links: [
-          { label: { en: "Visit website" }, url: "https://lockdownice.com/" },
-          { label: { en: "Android app" }, url: "https://play.google.com/store/apps/details?id=com.studio360.lockdownice" },
-          { label: { en: "iOS app" }, url: "https://apps.apple.com/us/app/lockdownice/id6447322560" },
+          { label: { en: "Visit website", de: "Website besuchen" }, url: "https://lockdownice.com/" },
+          { label: { en: "Android app", de: "Android-App" }, url: "https://play.google.com/store/apps/details?id=com.studio360.lockdownice" },
+          { label: { en: "iOS app", de: "iOS-App" }, url: "https://apps.apple.com/us/app/lockdownice/id6447322560" },
         ],
         gallery: [
           image("2025/06/Screenshot_24-6-2025_2029_lockdownice.com_-scaled.jpeg", "Lockdown Ice website screenshot", "Archived screenshot from the online shop."),
@@ -428,7 +429,7 @@
         stackOrTools: { en: "WordPress, PHP, front-end implementation, custom calculator workflow", de: "WordPress, PHP, Frontend, Custom-Calculator-Workflow" },
         outcome: { en: "Delivered a business website with an interactive pricing workflow for customer enquiries.", de: "Business-Website mit interaktivem Preis-Workflow für Kundenanfragen geliefert." },
         links: [
-          { label: { en: "Live website" }, url: "https://kritiplacejoint.com/" },
+          { label: { en: "Live website", de: "Live-Website" }, url: "https://kritiplacejoint.com/" },
         ],
         gallery: [],
         relatedItems: ["lockdown-ice-online-shop", "barabara-alerts"],
@@ -452,7 +453,7 @@
         role: { en: "Selection, editing, motion presentation, and visual curation." },
         stackOrTools: { en: "3D, motion graphics, editing, compositing, reel assembly" },
         outcome: { en: "Created a compact reel that summarizes a broader range of motion and 3D work." },
-        links: [{ label: { en: "Watch on YouTube" }, url: "https://www.youtube.com/watch?v=KG_wsk5jjYQ" }],
+        links: [{ label: { en: "Watch on YouTube", de: "Auf YouTube ansehen" }, url: "https://www.youtube.com/watch?v=KG_wsk5jjYQ" }],
         gallery: [
           embed("https://www.youtube.com/watch?v=KG_wsk5jjYQ", "2020/01/Screenshot-2024-06-10-014248-e1749761686309.jpg", "Demo Reel on YouTube", "External YouTube release of the demo reel."),
           video("2020/01/edkim-demo-reel.mp4", "2020/01/Screenshot-2024-06-10-014248-e1749761686309.jpg", "Demo reel MP4 export", "MP4 export of the full demo reel."),
@@ -479,9 +480,9 @@
         stackOrTools: { en: "Maxon Cinema 4D, Redshift Renderer, hard-surface product visualization" },
         outcome: { en: "Produced a large catalogue-ready render library for Doshi's product presentation." },
         links: [
-          { label: { en: "Doshi products" }, url: "https://www.doshigroup.com/#/products" },
-          { label: { en: "Product catalogue PDF" }, url: "https://doshigroup.s3.amazonaws.com/media/Doshi_Steel_Catalogue__2021_-_Email_Copy_zfwGeGw.pdf" },
-          { label: { en: "Project files" }, url: "https://edkimfx.com/wp-content/uploads/2020/01/Models.zip" },
+          { label: { en: "Doshi products", de: "Doshi-Produkte" }, url: "https://www.doshigroup.com/#/products" },
+          { label: { en: "Product catalogue PDF", de: "Produktkatalog (PDF)" }, url: "https://doshigroup.s3.amazonaws.com/media/Doshi_Steel_Catalogue__2021_-_Email_Copy_zfwGeGw.pdf" },
+          { label: { en: "Project files", de: "Projektdateien" }, url: "https://edkimfx.com/wp-content/uploads/2020/01/Models.zip" },
         ],
         gallery: doshiGallery,
         relatedItems: ["solar-panel-holder-model", "etg-fertilizer-tvc"],
@@ -537,8 +538,8 @@
         stackOrTools: { en: "Adobe After Effects, Adobe Premiere, motion graphics, video editing" },
         outcome: { en: "Delivered a business-facing advertisement video for web and YouTube distribution." },
         links: [
-          { label: { en: "Client website" }, url: "https://www.businesspartners.co.za/" },
-          { label: { en: "Watch on YouTube" }, url: "https://www.youtube.com/watch?v=O-riWJwVS4M" },
+          { label: { en: "Client website", de: "Kunden-Website" }, url: "https://www.businesspartners.co.za/" },
+          { label: { en: "Watch on YouTube", de: "Auf YouTube ansehen" }, url: "https://www.youtube.com/watch?v=O-riWJwVS4M" },
         ],
         gallery: [
           embed("https://www.youtube.com/watch?v=O-riWJwVS4M", "2025/06/vlcsnap-2025-06-24-02h35m03s342.png", "Business Partners video on YouTube", "External YouTube version of the final advertisement."),
@@ -566,7 +567,7 @@
         role: { en: "3D modelling, texturing, rendering, and concept-to-model translation." },
         stackOrTools: { en: "Maya 3D, Arnold Renderer, Unreal Engine, client concept references" },
         outcome: { en: "Produced a 3D model set and downloadable project files from concept art." },
-        links: [{ label: { en: "Project files" }, url: archive + "2025/06/Assignment_ooblet.zip" }],
+        links: [{ label: { en: "Project files", de: "Projektdateien" }, url: archive + "2025/06/Assignment_ooblet.zip" }],
         gallery: [
           image("2025/06/Screenshot-2023-08-29-031302.jpg", "Ooblet render screenshot", "Project image showing a modelling, material, or render view."),
           image("2025/06/Screenshot-2023-08-29-031207.jpg", "Ooblet render angle", "Project image showing a modelling, material, or render view."),
@@ -601,7 +602,7 @@
         role: { en: "3D modelling, texturing, environment rendering, and reference translation." },
         stackOrTools: { en: "Maya 3D, rendering workflow, concept references" },
         outcome: { en: "Delivered a modelled and rendered concept-house scene with supporting project files." },
-        links: [{ label: { en: "Project files" }, url: archive + "2025/06/House-Concept.zip" }],
+        links: [{ label: { en: "Project files", de: "Projektdateien" }, url: archive + "2025/06/House-Concept.zip" }],
         gallery: [
           image("2025/06/Screenshot-2023-07-28-025756.jpg", "Concept house viewport screenshot", "Viewport screenshot from the modelling process."),
           image("2025/06/Screenshot-2023-07-28-025846.jpg", "Concept house modelling screenshot", "Viewport screenshot from the modelling process."),
@@ -633,7 +634,7 @@
         role: { en: "Realtime experimentation, game-engine learning, and prototype development." },
         stackOrTools: { en: "Unreal Engine, realtime prototyping, 3D assets" },
         outcome: { en: "Preserved an example of my interactive and realtime experimentation." },
-        links: [{ label: { en: "Vimeo preview" }, url: "https://vimeo.com/555761268" }],
+        links: [{ label: { en: "Vimeo preview", de: "Vimeo-Vorschau" }, url: "https://vimeo.com/555761268" }],
         gallery: [
           embed("https://vimeo.com/555761268", "2025/06/Screenshot-2025-06-24-035511.jpg", "Game development Vimeo preview", "External Vimeo preview of the prototype gameplay."),
           image("2025/06/Screenshot-2025-06-24-035343.jpg", "Game development screenshot", "Archived project screenshot."),
@@ -661,8 +662,8 @@
         stackOrTools: { en: "Maxon Cinema 4D, After Effects, rendering, compositing, TVC production" },
         outcome: { en: "Delivered a client-facing fertilizer TVC with 3D and motion production." },
         links: [
-          { label: { en: "YouTube video" }, url: "https://youtu.be/H0Fyo5lf6jw" },
-          { label: { en: "MP4 download" }, url: archive + "2025/06/etg-1.mp4" },
+          { label: { en: "YouTube video", de: "YouTube-Video" }, url: "https://youtu.be/H0Fyo5lf6jw" },
+          { label: { en: "MP4 download", de: "MP4 herunterladen" }, url: archive + "2025/06/etg-1.mp4" },
         ],
         gallery: [
           embed("https://youtu.be/H0Fyo5lf6jw", "2025/06/images.jpg", "ETG Fertilizer TVC on YouTube", "External YouTube release of the final TVC."),

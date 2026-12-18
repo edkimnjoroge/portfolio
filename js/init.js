@@ -61,7 +61,7 @@
 			Resumo.modal();
 			
 			/* Type Effect for right panel */
-			Resumo.typed();
+			/* Resumo.typed() replaced by js/enhance.js typing rotator (language-aware) */
 		},
 		
 		typed: function(){

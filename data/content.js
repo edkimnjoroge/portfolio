@@ -33,6 +33,7 @@ window.siteContent = {
       eyebrow: "Full-stack development, SaaS platforms, mobile apps and production infrastructure",
       heroName: "Edwin Njoroge",
       heroRole: "Full-Stack Developer - SaaS, Business Systems, Mobile Apps",
+      typedPhrases: ["Edwin Njoroge", "Full-Stack Developer", "SaaS & Mobile Apps", "M-Pesa & Payments"],
       heroLead:
         "I build and maintain web applications, business systems, and SaaS platforms from architecture through deployment and post-launch support.",
       heroBody:
@@ -47,7 +48,7 @@ window.siteContent = {
       eyebrow: "Professional overview",
       title: "I build software with the production work included.",
       lead:
-        "I am a full-stack developer with 5+ years building and maintaining web applications, business systems, and SaaS platforms.",
+        "I am a full-stack developer with 10+ years building and maintaining web applications, business systems, and SaaS platforms.",
       paragraphs: [
         "My strongest work is in backend development, platform architecture, frontend delivery, and the operational details that decide whether a system remains useful after launch.",
         "Recent work includes MarketPulseOS, a multi-tenant ERP/CRM/HRM/POS SaaS platform; QodePOS, a point-of-sale SaaS for Kenyan retailers with M-Pesa payments, an online shop, and a Flutter mobile app; and a restaurant management platform with M-Pesa Daraja integration for subscriptions and customer payments.",
@@ -68,20 +69,20 @@ window.siteContent = {
       eyebrow: "Experience and skills",
       title: "Resume",
       summary:
-        "Full-stack developer with 5+ years building web applications, business systems, SaaS platforms, mobile apps, and production infrastructure.",
+        "Full-stack developer with 10+ years building web applications, business systems, SaaS platforms, mobile apps, and production infrastructure.",
       experienceTitle: "Experience",
       experienceEyebrow: "Timeline",
       experience: [
         {
           role: "Lead Developer & Platform Architect",
           company: "Qodesystems",
-          period: "01/03/2025 - 01/10/2025",
+          period: "01/03/2025 - Present",
           points: [
-            "Architected and built MarketpulseOS, a multi-tenant SaaS platform covering ERP, CRM, HRM, and POS modules.",
+            "Architected and built MarketPulseOS, a multi-tenant SaaS platform covering ERP, CRM, HRM, and POS modules.",
             "Built the core platform in PHP/CodeIgniter with MySQL, tenant isolation, and configurable modules per client.",
             "Designed and deployed production infrastructure: Linux servers, DNS, SSL, databases, monitoring, and automated backups.",
             "Onboarded 5+ business clients through data migration, user setup, workflow configuration, and staff training.",
-            "Led the Wideoptions Melamine migration from legacy ERP/CRM to MarketpulseOS: 5,000+ records, zero data loss.",
+            "Led the Wideoptions Melamine migration from legacy ERP/CRM to MarketPulseOS: 5,000+ records, zero data loss.",
             "Built a companion Flutter app for mobile access to the platform.",
             "Created technical documentation and API references for internal team and client developers.",
             "Built and launched QodePOS, a multi-tenant POS SaaS for Kenyan retail: Laravel backend, Flutter app, M-Pesa payments, online shopfront, English/Swahili, and plan/module packaging; first retail customer onboarded with a 1,500+ product catalogue.",
@@ -103,7 +104,7 @@ window.siteContent = {
             "Migrated 5,000+ records from manual and legacy processes with zero data loss.",
             "Deployed and maintained the production environment: server setup, SSL, backups, and security monitoring.",
             "Built user onboarding flows, role-based access control, and staff training interfaces.",
-            "Later coordinated migration to MarketpulseOS SaaS: data continuity, workflow preservation, and staff access.",
+            "Later coordinated migration to MarketPulseOS SaaS: data continuity, workflow preservation, and staff access.",
           ],
         },
         {
@@ -126,7 +127,7 @@ window.siteContent = {
             "Delivered Laravel backends, React and Flutter frontends, MySQL/MongoDB databases, and REST APIs.",
             "Managed end-to-end project delivery: requirements, architecture, development, deployment, training, and maintenance.",
             "Supported clients with hosting setup, domain configuration, email systems, and basic IT infrastructure.",
-            "Built and maintain Lockdown Ice, an API-driven Laravel commerce platform with Flutter companion apps.",
+            "Built Lockdown Ice, an API-driven Laravel commerce platform with Flutter companion apps.",
           ],
         },
       ],
@@ -167,7 +168,7 @@ window.siteContent = {
         },
         {
           title: "Frontend & Mobile",
-          items: ["React", "Next.js", "Flutter", "Astro", "HTML/CSS", "JavaScript", "Git"],
+          items: ["React", "Next.js", "Flutter", "Astro", "HTML/CSS", "JavaScript"],
         },
         {
           title: "Tools & Workflow",
@@ -183,7 +184,7 @@ window.siteContent = {
           period: "2009 - 2013",
         },
         {
-          title: "German Language Course (Towards B1)",
+          title: "German: studying towards B1",
           org: "VHS Herrenberg",
           period: "04/2026 - Present",
         },
@@ -230,7 +231,7 @@ window.siteContent = {
       links: [
         "Location: Herrenberg, Germany (open to relocation)",
         "Availability: Immediate, including trial work",
-        "Languages: English (C2, fluent) - German (A1, learning B1)",
+        "Languages: English (C2, fluent) - German: studying towards B1 (VHS Herrenberg)",
         "Resume: PDF download available",
         "LinkedIn: linkedin.com/in/edkimnjoroge",
       ],
@@ -283,6 +284,7 @@ window.siteContent = {
       eyebrow: "Full-Stack-Entwicklung, SaaS-Plattformen, Mobile Apps und Produktionsinfrastruktur",
       heroName: "Edwin Njoroge",
       heroRole: "Full-Stack-Entwickler - SaaS, Business-Systeme, Mobile Apps",
+      typedPhrases: ["Edwin Njoroge", "Full-Stack-Entwickler", "SaaS & Mobile Apps", "M-Pesa & Zahlungen"],
       heroLead:
         "Ich entwickle und betreue Webanwendungen, Business-Systeme und SaaS-Plattformen von Architektur bis Deployment und Support nach dem Launch.",
       heroBody:
@@ -297,7 +299,7 @@ window.siteContent = {
       eyebrow: "Professioneller Überblick",
       title: "Ich entwickle Software inklusive der Produktionsarbeit danach.",
       lead:
-        "Ich bin Full-Stack-Entwickler mit 5+ Jahren Erfahrung in Webanwendungen, Business-Systemen und SaaS-Plattformen.",
+        "Ich bin Full-Stack-Entwickler mit 10+ Jahren Erfahrung in Webanwendungen, Business-Systemen und SaaS-Plattformen.",
       paragraphs: [
         "Meine stärkste Arbeit liegt in Backend-Entwicklung, Plattformarchitektur, Frontend-Umsetzung und den operativen Details, die ein System nach dem Launch verlässlich machen.",
         "Aktuelle Arbeit umfasst MarketPulseOS, eine Multi-Tenant-SaaS-Plattform für ERP/CRM/HRM/POS; QodePOS, eine Point-of-Sale-SaaS für kenianische Händler mit M-Pesa-Zahlungen, Online-Shop und Flutter-App; sowie eine Restaurant-Management-Plattform mit M-Pesa-Daraja-Integration für Abonnements und Kundenzahlungen.",
@@ -318,23 +320,23 @@ window.siteContent = {
       eyebrow: "Erfahrung und Kompetenzen",
       title: "Lebenslauf",
       summary:
-        "Full-Stack-Entwickler mit 5+ Jahren Erfahrung in Webanwendungen, Business-Systemen, SaaS-Plattformen, Mobile Apps und Produktionsinfrastruktur.",
+        "Full-Stack-Entwickler mit 10+ Jahren Erfahrung in Webanwendungen, Business-Systemen, SaaS-Plattformen, Mobile Apps und Produktionsinfrastruktur.",
       experienceTitle: "Berufserfahrung",
       experienceEyebrow: "Verlauf",
       experience: [
         {
-          role: "Lead Developer & Platform Architect",
+          role: "Leitender Entwickler & Plattformarchitekt",
           company: "Qodesystems",
-          period: "01/03/2025 - 01/10/2025",
+          period: "01/03/2025 - laufend",
           points: [
-            "MarketpulseOS architektiert und aufgebaut, eine Multi-Tenant-SaaS-Plattform für ERP-, CRM-, HRM- und POS-Module.",
+            "MarketPulseOS konzipiert und aufgebaut, eine Multi-Tenant-SaaS-Plattform für ERP-, CRM-, HRM- und POS-Module.",
             "Kernplattform mit PHP/CodeIgniter, MySQL, Tenant-Isolation und konfigurierbaren Modulen pro Kunde entwickelt.",
             "Produktionsinfrastruktur designed und deployed: Linux-Server, DNS, SSL, Datenbanken, Monitoring und automatisierte Backups.",
-            "5+ Business-Kunden onboarded: Datenmigration, User-Setup, Workflow-Konfiguration und Mitarbeiterschulung.",
-            "Migration von Wideoptions Melamine von Legacy ERP/CRM zu MarketpulseOS geleitet: 5.000+ Datensätze, kein Datenverlust.",
+            "5+ Business-Kunden eingeführt: Datenmigration, User-Setup, Workflow-Konfiguration und Mitarbeiterschulung.",
+            "Migration von Wideoptions Melamine von Legacy ERP/CRM zu MarketPulseOS geleitet: 5.000+ Datensätze, kein Datenverlust.",
             "Begleitende Flutter-App für mobilen Plattformzugriff gebaut.",
             "Technische Dokumentation und API-Referenzen für internes Team und Kundenentwickler erstellt.",
-            "QodePOS aufgebaut und gestartet, eine Multi-Tenant-POS-SaaS für den kenianischen Einzelhandel: Laravel-Backend, Flutter-App, M-Pesa-Zahlungen, Online-Shop, Englisch/Swahili und Paket-/Modul-Struktur; erster Einzelhandelskunde mit über 1.500 Produkten onboarded.",
+            "QodePOS aufgebaut und gestartet, eine Multi-Tenant-POS-SaaS für den kenianischen Einzelhandel: Laravel-Backend, Flutter-App, M-Pesa-Zahlungen, Online-Shop, Englisch/Swahili und Paket-/Modul-Struktur; erster Einzelhandelskunde mit über 1.500 Produkten eingeführt.",
             "Eigenes M-Pesa-Daraja-Modul für die Qodesystems-Restaurant-Plattform entwickelt: STK Push für Abonnements und Kundenzahlungen, verschlüsselte Zugangsdaten pro Restaurant und POS-Zahlungsintegration.",
             "11 Branchen-Demo-Instanzen für MarketPulseOS ausgeliefert (u. a. Fabrik, Logistik, Farm, Distribution, Werkstatt, Events, Marketing und Immobilien) mit kenianischen Beispieldaten.",
             "qodesystems.com als statische Astro-Website neu aufgebaut (WordPress ersetzt), mit Redirects für die alten URLs.",
@@ -343,7 +345,7 @@ window.siteContent = {
           ],
         },
         {
-          role: "Full-Stack Developer",
+          role: "Full-Stack-Entwickler",
           company: "Wideoptions Melamine Limited",
           period: "20/06/2024 - 29/03/2025",
           points: [
@@ -353,11 +355,11 @@ window.siteContent = {
             "5.000+ Datensätze aus manuellen und Legacy-Prozessen ohne Datenverlust migriert.",
             "Produktionsumgebung deployed und betreut: Server-Setup, SSL, Backups und Security Monitoring.",
             "User-Onboarding-Flows, rollenbasierte Zugriffssteuerung und Schulungsoberflächen gebaut.",
-            "Später Migration zu MarketpulseOS SaaS koordiniert: Datenkontinuität, Workflow-Erhalt und Mitarbeiterzugriff.",
+            "Später Migration zu MarketPulseOS SaaS koordiniert: Datenkontinuität, Workflow-Erhalt und Mitarbeiterzugriff.",
           ],
         },
         {
-          role: "IT Technician / Network Installation Support",
+          role: "IT-Techniker / Netzwerk-Installation",
           company: "ByteBridge Innovations",
           period: "01/07/2023 - 01/06/2024",
           points: [
@@ -368,7 +370,7 @@ window.siteContent = {
           ],
         },
         {
-          role: "Freelance Software Developer",
+          role: "Freiberuflicher Softwareentwickler",
           company: "Selbstständig",
           period: "20/01/2015 - 10/06/2023",
           points: [
@@ -376,7 +378,7 @@ window.siteContent = {
             "Laravel Backends, React/Flutter Frontends, MySQL/MongoDB-Datenbanken und REST APIs geliefert.",
             "End-to-End-Projektlieferung betreut: Anforderungen, Architektur, Entwicklung, Deployment, Schulung und Wartung.",
             "Kunden bei Hosting, Domains, E-Mail-Systemen und grundlegender IT-Infrastruktur unterstützt.",
-            "Lockdown Ice gebaut und betreue es weiter: API-getriebene Laravel-Commerce-Plattform mit Flutter-Apps.",
+            "Lockdown Ice gebaut: API-getriebene Laravel-Commerce-Plattform mit Flutter-Apps.",
           ],
         },
       ],
@@ -417,7 +419,7 @@ window.siteContent = {
         },
         {
           title: "Frontend & Mobile",
-          items: ["React", "Next.js", "Flutter", "Astro", "HTML/CSS", "JavaScript", "Git"],
+          items: ["React", "Next.js", "Flutter", "Astro", "HTML/CSS", "JavaScript"],
         },
         {
           title: "Tools & Workflow",
@@ -433,7 +435,7 @@ window.siteContent = {
           period: "2009 - 2013",
         },
         {
-          title: "Deutsch-Sprachkurs (Richtung B1)",
+          title: "Deutsch: lernt Richtung B1",
           org: "VHS Herrenberg",
           period: "04/2026 - laufend",
         },
@@ -460,7 +462,7 @@ window.siteContent = {
     creative: {
       eyebrow: "Archiv",
       title: "Kreativ-Archiv",
-      intro: "Aeltere kreative Arbeiten bleiben als Archiv erhalten und sind nicht mehr die Hauptrichtung dieses Portfolios.",
+      intro: "Ältere kreative Arbeiten bleiben als Archiv erhalten und sind nicht mehr die Hauptrichtung dieses Portfolios.",
       browseLabel: "Nach Kategorie filtern",
       note: "Die Hauptrichtung ist Full-Stack-Entwicklung und Produktiv-Software.",
     },
@@ -480,7 +482,7 @@ window.siteContent = {
       links: [
         "Ort: Herrenberg, Deutschland (umzugsbereit)",
         "Verfügbarkeit: Sofort, inklusive Probebeschäftigung",
-        "Sprachen: Englisch (C2, fließend) - Deutsch (A1, lernt B1)",
+        "Sprachen: Englisch (C2, fließend) - Deutsch: lernt Richtung B1 (VHS Herrenberg)",
         "Lebenslauf: PDF-Download verfügbar",
         "LinkedIn: linkedin.com/in/edkimnjoroge",
       ],

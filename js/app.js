@@ -355,7 +355,7 @@
           '<img src="img/thumb/square.jpg" alt="' + escapeHtml(title) + '">' +
           '<div class="abs_img" data-bg-img="' + escapeHtml(item.coverImage) + '"></div>' +
           (item.previewType === "video" ? '<span class="portfolio_card_play" aria-hidden="true"></span>' : "") +
-          (mediaCount ? '<span class="portfolio_card_count">' + escapeHtml(mediaCount + " " + getPortfolioLabel("mediaCount", lang)) + "</span>" : "") +
+          (mediaCount ? '<span class="portfolio_card_count">' + escapeHtml(mediaCount + " " + getPortfolioLabel(mediaCount === 1 ? "mediaCountOne" : "mediaCount", lang)) + "</span>" : "") +
         "</div>" +
         '<div class="title_holder">' +
           "<p>" + escapeHtml(categoryLabel) + "</p>" +
@@ -432,7 +432,7 @@
 
     return (
       '<button class="portfolio_gallery_image_button" type="button">' +
-        '<img src="' + escapeHtml(entry.src) + '" alt="' + escapeHtml(alt) + '">' +
+        '<img src="' + escapeHtml(entry.src) + '" alt="' + escapeHtml(alt) + '" loading="lazy" decoding="async">' +
       "</button>"
     );
   }
@@ -708,19 +708,25 @@
     var loopEnabled = items.length > 1;
     $carousel.owlCarousel({
       autoplay: true,
-      autoplayTimeout: 7000,
-      smartSpeed: 1000,
-      margin: 20,
+      autoplayTimeout: 6000,
+      autoplayHoverPause: true,
+      smartSpeed: 700,
+      margin: 16,
+      stagePadding: 0,
       nav: false,
       loop: loopEnabled,
-      autoWidth: true,
-      items: 4,
-      dots: false,
+      autoWidth: false,
+      items: 3,
+      dots: true,
       responsive: {
-        0: { autoWidth: false, items: 1 },
-        700: { autoWidth: true, items: 4 }
+        0: { items: 1 },
+        560: { items: 2 },
+        1100: { items: 3 }
       }
     });
+    $carousel.off("focusin.portfolioPause focusout.portfolioPause")
+      .on("focusin.portfolioPause", function () { $carousel.trigger("stop.owl.autoplay"); })
+      .on("focusout.portfolioPause", function () { $carousel.trigger("play.owl.autoplay", [6000]); });
 
     var parent = $carousel.closest("#portfolio");
     var prev = parent.find(".my__nav .prev");
