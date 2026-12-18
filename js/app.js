@@ -359,7 +359,7 @@
         "</div>" +
         '<div class="title_holder">' +
           "<p>" + escapeHtml(categoryLabel) + "</p>" +
-          '<h3><a href="#" title="' + escapeHtml(title) + '" aria-label="' + escapeHtml(title) + '">' + escapeHtml(title) + "</a></h3>" +
+          '<h3><a href="#" class="portfolio-title-link" data-index="' + index + '" title="' + escapeHtml(title) + '" aria-label="' + escapeHtml(title) + '">' + escapeHtml(title) + "</a></h3>" +
         "</div>" +
         '<div class="fn__hidden">' + buildPortfolioModal(item, lang) + "</div>" +
       "</div>"
@@ -691,6 +691,13 @@
     var items = getFilteredPortfolioItems();
     var track = document.getElementById("portfolio-carousel");
     if (!track) return;
+    /* Round 6: no auto-motion ever. Defensively destroy any Owl instance
+       a stale cached script may have attached to the track. */
+    if (window.jQuery && jQuery(track).data("owl.carousel")) {
+      jQuery(track).trigger("stop.owl.autoplay");
+      jQuery(track).trigger("destroy.owl.carousel");
+    }
+    track.classList.remove("owl-carousel", "owl-loaded", "owl-drag");
     track.setAttribute("data-count", String(items.length));
     var html = "";
     for (var i = 0; i < items.length; i++) html += buildPortfolioCard(items[i], i + 1, lang);
@@ -702,6 +709,11 @@
     var prev = parent.querySelector(".my__nav .prev");
     var next = parent.querySelector(".my__nav .next");
     var dotsHost = parent.querySelector(".portfolio-dots");
+    var de = lang === "de";
+    track.setAttribute("aria-label", de ? "Projekte" : "Projects");
+    if (dotsHost) dotsHost.setAttribute("aria-label", de ? "Projektseiten" : "Project pages");
+    if (prev) prev.setAttribute("aria-label", de ? "Vorherige Projekte" : "Previous projects");
+    if (next) next.setAttribute("aria-label", de ? "Nächste Projekte" : "Next projects");
     function pageStep() { return track.clientWidth + 16; } /* width + gap */
     function perPage() {
       var w = window.innerWidth;
@@ -720,7 +732,7 @@
       var n = pageCount(), cur = currentPage(), d = "";
       for (var j = 0; j < n; j++) {
         d += '<button type="button" class="portfolio-dot' + (j === cur ? " active" : "") +
-          '" data-page="' + j + '" aria-label="Projects page ' + (j + 1) + ' of ' + n + '"></button>';
+          '" data-page="' + j + '" aria-label="' + (de ? "Projekte Seite " : "Projects page ") + (j + 1) + (de ? " von " : " of ") + n + '"></button>';
       }
       dotsHost.innerHTML = n > 1 ? d : "";
       dotsHost.querySelectorAll(".portfolio-dot").forEach(function (btn) {
@@ -747,6 +759,23 @@
   function bindModalTriggers() {
     var modalBox = $(".resumo_fn_modalbox");
     var prevNext = modalBox.find(".fn__nav");
+
+    // Title link opens the same modal as the card image (Round 6 QA:
+    // href="#" was jumping to top). Delegated, so EN/DE re-renders keep it.
+    $("#portfolio-carousel").off("click.portfolioTitle keydown.portfolioTitle")
+      .on("click.portfolioTitle", ".portfolio-title-link", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var index = Number($(this).attr("data-index")) || 1;
+        openPortfolioModalItem(getFilteredPortfolioItems()[index - 1]);
+        return false;
+      })
+      .on("keydown.portfolioTitle", ".portfolio-title-link", function (event) {
+        if (event.key === " " || event.key === "Spacebar") {
+          event.preventDefault();
+          $(this).trigger("click");
+        }
+      });
 
     // Rebind click on dynamic modal_items (portfolio only)
     $("#portfolio-carousel .modal_item").off("click").on("click", function () {

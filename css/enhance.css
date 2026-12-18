@@ -50,7 +50,7 @@ body.light .hero-canvas-wrap{opacity:.62}
 #portfolio .portfolio-track .modal_item{scroll-snap-align:start;min-width:0;width:auto}
 #portfolio .portfolio-carousel .title_holder h3 a{
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
-  overflow:hidden;text-overflow:ellipsis}
+  overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 #portfolio .portfolio-dots{margin-top:14px;text-align:center}
 #portfolio .portfolio-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);margin:0 5px;border:none;padding:0;cursor:pointer}
 #portfolio .portfolio-dot.active{background:var(--accent-text)}

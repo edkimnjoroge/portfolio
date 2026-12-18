@@ -36,9 +36,6 @@
 			/* Magic Cusror */
 			Resumo.cursor();
 			
-			/* Portfolio Carousel */
-			Resumo.portfolioCarousel();
-			
 			/* Testimonial Carousel */
 			Resumo.testimonialCarousel();
 			
@@ -203,7 +200,6 @@
 			}
 			if(action > 0){
 				setTimeout(function(){
-					Resumo.portfolioCarousel();
 					Resumo.testimonialCarousel();
 				},500);
 			}
@@ -316,8 +312,7 @@
 				var el 		= $(this);
 				var parent	= el.closest('.resumo_fn_testimonials');
 				el.owlCarousel({
-					autoplay: true,
-					autoplayTimeout: 7000,
+					autoplay: false,
 					smartSpeed: 1000,
 					margin: 20,
 					nav: false,
@@ -326,56 +321,6 @@
 					dots: false
 				});
 				el.trigger('refresh.owl.carousel');
-				el.on('changed.owl.carousel', function() {
-					el.trigger('stop.owl.autoplay');
-					el.trigger('play.owl.autoplay');
-				});
-				var prev = parent.find('.my__nav .prev');
-				var next = parent.find('.my__nav .next');
-				prev.off().on('click',function(){
-					el.trigger('prev.owl');
-					return false;
-				});
-				next.off().on('click',function(){
-					el.trigger('next.owl');
-					return false;
-				});
-			});
-			Resumo.imgToSVG();
-			Resumo.BgImg();
-		},
-		
-		portfolioCarousel: function(){
-			var owl 		= $('#portfolio .owl-carousel').not('#portfolio-carousel');
-			owl.each(function(){
-				var el 		= $(this);
-				var parent	= el.closest('#portfolio');
-				el.owlCarousel({
-					autoplay: true,
-					autoplayTimeout: 7000,
-					smartSpeed: 1000,
-					margin: 20,
-					nav: false,
-					loop:true,
-					autoWidth:true,
-					items:4,
-					dots: false,
-					responsive : {
-						0 : {
-							autoWidth : false,
-							items: 1
-						},
-						700 : {
-							autoWidth : true,
-							items: 4
-						}
-					}
-				});
-				el.trigger('refresh.owl.carousel');
-				el.on('changed.owl.carousel', function() {
-					el.trigger('stop.owl.autoplay');
-					el.trigger('play.owl.autoplay');
-				});
 				var prev = parent.find('.my__nav .prev');
 				var next = parent.find('.my__nav .next');
 				prev.off().on('click',function(){
