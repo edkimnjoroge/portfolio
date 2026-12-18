@@ -213,7 +213,7 @@
     if (!active) return;
     pill.style.width = active.offsetWidth + "px";
     pill.style.transform = "translateX(" + active.offsetLeft + "px)";
-    pill.classList.add("is-ready");
+    if (!pill.classList.contains("is-ready")) pill.classList.add("is-ready");
   }
   function syncAllSegPills() {
     syncSegPill(document.getElementById("site-language-switcher"));
@@ -235,8 +235,23 @@
       }
     });
     if ("MutationObserver" in window) {
-      new MutationObserver(function () { syncAllSegPills(); })
-        .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+      /* Round 9: NEVER let this observer retrigger itself. syncSegPill
+         mutates the DOM (creates .seg-pill, adds .is-ready); observing
+         body subtree+class unfiltered made each sync schedule another,
+         locking the main thread. Defences: (1) is-ready add is guarded
+         in syncSegPill/syncTabPill, (2) mutations whose target is a pill
+         are ignored here, (3) syncs are coalesced to one per frame. */
+      var segSyncQueued = false;
+      new MutationObserver(function (mutations) {
+        var relevant = mutations.some(function (m) {
+          var t = m.target;
+          return !(t && t.classList &&
+            (t.classList.contains("seg-pill") || t.classList.contains("tab-pill")));
+        });
+        if (!relevant || segSyncQueued) return;
+        segSyncQueued = true;
+        requestAnimationFrame(function () { segSyncQueued = false; syncAllSegPills(); });
+      }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     }
     window.addEventListener("resize", syncAllSegPills);
     syncAllSegPills();
@@ -259,7 +274,7 @@
     pill.style.width = active.offsetWidth + "px";
     pill.style.transform = "translate(" + active.offsetLeft + "px," +
       (active.offsetTop + active.offsetHeight + 2) + "px)";
-    pill.classList.add("is-ready");
+    if (!pill.classList.contains("is-ready")) pill.classList.add("is-ready");
   }
   function initTabPill() {
     document.addEventListener("click", function (e) {
@@ -411,6 +426,8 @@
 
   /* 5b Gallery images already cached: mark loaded immediately */
   function initGalleryFade() {
+    /* Round 9 audit: observes childList only (no attributes), so the
+       is-loaded class adds below cannot retrigger it. Safe. */
     if (!("MutationObserver" in window)) return;
     new MutationObserver(function () {
       document.querySelectorAll(".portfolio_gallery_image_button img:not(.is-loaded)")
