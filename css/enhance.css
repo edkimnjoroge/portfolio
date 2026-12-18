@@ -154,3 +154,106 @@ img{height:auto}
 .resumo_fn_partners img{height:auto;max-height:120px;object-fit:contain}
 .resumo_fn_intro .v_list .left img,.resumo_fn_intro .v_list .right img{
   width:100%;height:auto;min-width:0;object-fit:cover}
+
+/* Round 8: high-craft micro-transitions (video items 1,3,4,5,6,7,8).
+   Transforms/opacity only, reduced-motion safe, no hover dependence. */
+
+/* 1+4 Toggle squash + tap pill glide: EN/DE and Dark/Light segmented
+   controls. Pill is injected by enhance.js and glides behind the active
+   button; press squash is a short scaleX stretch/spring. */
+.site-language-switcher,.site-theme-switcher{position:relative;gap:4px}
+.site-language-switcher .lang-btn,.site-theme-switcher .theme-btn{
+  position:relative;z-index:1;padding:6px 12px;border-bottom-color:transparent;
+  transition:color .25s ease}
+.site-language-switcher .lang-btn.active,.site-theme-switcher .theme-btn.active{border-bottom-color:transparent}
+.seg-pill{position:absolute;top:2px;left:0;height:calc(100% - 4px);width:0;border-radius:999px;
+  background:rgba(201,168,106,.20);box-shadow:inset 0 0 0 1px rgba(201,168,106,.45);
+  transform:translateX(0);opacity:0;pointer-events:none;
+  transition:transform .28s cubic-bezier(.34,1.4,.64,1),width .28s cubic-bezier(.34,1.4,.64,1),opacity .2s ease}
+body.light .seg-pill{background:rgba(122,92,46,.14);box-shadow:inset 0 0 0 1px rgba(122,92,46,.4)}
+.seg-pill.is-ready{opacity:1}
+@keyframes toggle-squash{
+  0%{transform:scale(1,1)}35%{transform:scale(1.18,.82)}70%{transform:scale(.96,1.05)}100%{transform:scale(1,1)}}
+.lang-btn.is-squash,.theme-btn.is-squash{animation:toggle-squash .22s ease}
+/* Tabs: gliding underline pill under Experience/Education/Tech-stack */
+.resumo_fn_tabs .tab_header ul{position:relative}
+.resumo_fn_tabs .tab_header .active a{border-bottom-color:transparent}
+.tab-pill{position:absolute;left:0;top:0;height:3px;width:0;border-radius:999px;
+  background:var(--accent-text);opacity:0;pointer-events:none;
+  transform:translate(0,0);
+  transition:transform .3s cubic-bezier(.34,1.3,.64,1),width .3s cubic-bezier(.34,1.3,.64,1),opacity .2s ease}
+body.light .tab-pill{background:#7a5c2e}
+.tab-pill.is-ready{opacity:1}
+
+/* 3 Magnetic primary CTAs (JS sets transform, max ~6px, fine pointers) */
+.magnetic{will-change:transform}
+.magnetic.is-returning{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+
+/* 5 Skeleton handoff: shimmer placeholder crossfades to cover image.
+   Holder aspect ratios (Round 7) keep layout shift at zero. */
+#portfolio .img_holder,.resumo_fn_modalbox .img_holder{background:rgba(255,255,255,.05)}
+body.light #portfolio .img_holder,body.light .resumo_fn_modalbox .img_holder{background:rgba(0,0,0,.06)}
+.img-skeleton{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:rgba(255,255,255,.07);animation:skeleton-pulse 1.3s ease-in-out infinite;
+  transition:opacity .45s ease}
+body.light .img-skeleton{background:rgba(0,0,0,.07)}
+#portfolio .abs_img,.resumo_fn_modalbox .img_holder .abs_img{
+  opacity:0;transition:opacity .45s ease,transform .5s ease}
+#portfolio .img_holder.img-loaded .abs_img,
+.resumo_fn_modalbox .img_holder.img-loaded .abs_img{opacity:1}
+.img_holder.img-loaded .img-skeleton{opacity:0;animation:none}
+.portfolio_gallery_media{background:rgba(255,255,255,.05)}
+body.light .portfolio_gallery_media{background:rgba(0,0,0,.06)}
+.portfolio_gallery_image_button img{opacity:0;transition:opacity .45s ease}
+.portfolio_gallery_image_button img.is-loaded{opacity:1}
+
+/* 6 Button to progress: contact submit + Download CV morph states.
+   Progress bar is an inset bottom bar; label swaps, size never changes. */
+#send_message,.resumo_fn_cv_btn a{position:relative;overflow:hidden}
+.btn-progress{position:absolute;left:0;bottom:0;height:4px;width:0;pointer-events:none;
+  background:var(--accent-text);transition:width .9s cubic-bezier(.22,.8,.36,1)}
+body.light .btn-progress{background:#7a5c2e}
+#send_message.is-progress .btn-progress,.resumo_fn_cv_btn a.is-progress .btn-progress{width:85%}
+#send_message.is-done .btn-progress,.resumo_fn_cv_btn a.is-done .btn-progress{width:100%;transition-duration:.25s}
+#send_message.is-error .btn-progress{width:100%;background:#dd3936;transition-duration:.2s}
+#send_message.is-error{border-color:#dd3936;color:#dd3936}
+
+/* 7 Origin-aware menu: panel grows from the Menu button corner (top
+   right). Links stay always-visible (Round 4): no blank first frame. */
+.resumo_fn_navigation{transform-origin:top right;opacity:.4;
+  transform:translateX(102%) scale(.96);
+  transition:transform .45s cubic-bezier(.22,.9,.3,1),opacity .3s ease}
+.nav-opened .resumo_fn_navigation{transform:translateX(0) scale(1);opacity:1}
+
+/* 8 Search expand: collapsed icon button expands to a filter input */
+.portfolio-search-wrap{display:flex;align-items:center;gap:8px;margin:4px 0 18px;
+  width:44px;max-width:100%;transition:width .35s cubic-bezier(.34,1.2,.64,1)}
+.portfolio-search-wrap.is-expanded{width:min(340px,100%)}
+.portfolio-search-toggle{flex:0 0 44px;width:44px;height:44px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;
+  font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center}
+body.light .portfolio-search-toggle{border-color:rgba(0,0,0,.25)}
+.portfolio-search-input{flex:1 1 auto;min-width:0;height:44px;padding:0 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.04);color:inherit;
+  font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s ease}
+body.light .portfolio-search-input{border-color:rgba(0,0,0,.25);background:rgba(0,0,0,.03)}
+.portfolio-search-wrap.is-expanded .portfolio-search-input{opacity:1;pointer-events:auto}
+.portfolio-search-clear{flex:0 0 36px;width:36px;height:36px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;font-size:16px;
+  display:none;align-items:center;justify-content:center}
+body.light .portfolio-search-clear{border-color:rgba(0,0,0,.25)}
+.portfolio-search-wrap.has-query .portfolio-search-clear{display:flex}
+.portfolio-empty{grid-column:1/-1;padding:42px 20px;text-align:center;border:1px dashed rgba(255,255,255,.25);
+  border-radius:8px;font-size:16px}
+body.light .portfolio-empty{border-color:rgba(0,0,0,.25)}
+#portfolio .my__nav a.is-disabled{opacity:.35;pointer-events:none}
+
+@media (prefers-reduced-motion: reduce){
+  .seg-pill,.tab-pill,.portfolio-search-wrap,.portfolio-search-input,
+  .resumo_fn_navigation,.btn-progress,#portfolio .abs_img,
+  .resumo_fn_modalbox .img_holder .abs_img,.img-skeleton,
+  .portfolio_gallery_image_button img{transition:none}
+  .lang-btn.is-squash,.theme-btn.is-squash{animation:none}
+  .img-skeleton{animation:none}
+  .magnetic.is-returning{transition:none}
+}

@@ -9,6 +9,7 @@
   var currentTheme = "dark";
   var currentMediaItems = [];
   var currentMediaIndex = 0;
+  var currentSearchQuery = "";
 
   function getPreferredLanguage() {
     var stored = window.localStorage.getItem(languageStorageKey);
@@ -113,8 +114,19 @@
   function applyBackgroundImages(root) {
     var scope = root ? $(root) : $(document);
     scope.find("*[data-bg-img]").each(function () {
-      var bg = $(this).attr("data-bg-img");
-      if (bg) $(this).css({ backgroundImage: "url(" + bg + ")" });
+      var el = this;
+      var bg = $(el).attr("data-bg-img");
+      if (!bg) return;
+      $(el).css({ backgroundImage: "url(" + bg + ")" });
+      /* Round 8 skeleton handoff: shimmer placeholder crossfades out
+         once the cover actually loads (or errors, so it never sticks). */
+      var holder = el.closest ? el.closest(".img_holder") : null;
+      if (holder && !holder.classList.contains("img-loaded")) {
+        var probe = new Image();
+        probe.onload = probe.onerror = function () { holder.classList.add("img-loaded"); };
+        probe.src = bg;
+        if (probe.complete) holder.classList.add("img-loaded");
+      }
     });
   }
 
@@ -318,15 +330,34 @@
 
   /* ---------- PORTFOLIO HELPERS ---------- */
 
+  function normalizeSearch(value) {
+    return String(value || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  function portfolioSearchText(item) {
+    var parts = [
+      translate(item.title, "en"), translate(item.title, "de"),
+      translate(item.stackOrTools, "en"), translate(item.stackOrTools, "de"),
+      translate(item.role, "en"), translate(item.role, "de"),
+      getFilterLabel(item.categories[0], "en"), getFilterLabel(item.categories[0], "de"),
+      item.year
+    ];
+    return normalizeSearch(parts.join(" "));
+  }
+
   function getFilteredPortfolioItems() {
     var pData = window.portfolioData;
     if (!pData || !pData.items) return [];
 
     var targetSection = currentPortfolioMode === "creative" ? "creative" : "projects";
     var items = [];
+    var query = normalizeSearch(currentSearchQuery);
 
     for (var i = 0; i < pData.items.length; i++) {
-      if (pData.items[i].section === targetSection) items.push(pData.items[i]);
+      if (pData.items[i].section !== targetSection) continue;
+      if (query && portfolioSearchText(pData.items[i]).indexOf(query) === -1) continue;
+      items.push(pData.items[i]);
     }
 
     return items;
@@ -353,6 +384,7 @@
       '<div class="' + itemClass + '" data-index="' + index + '">' +
         '<div class="img_holder">' +
           '<img src="img/thumb/square.jpg" alt="' + escapeHtml(title) + '">' +
+          '<span class="img-skeleton" aria-hidden="true"></span>' +
           '<div class="abs_img" data-bg-img="' + escapeHtml(item.coverImage) + '"></div>' +
           (item.previewType === "video" ? '<span class="portfolio_card_play" aria-hidden="true"></span>' : "") +
           (mediaCount ? '<span class="portfolio_card_count">' + escapeHtml(mediaCount + " " + getPortfolioLabel(mediaCount === 1 ? "mediaCountOne" : "mediaCount", lang)) + "</span>" : "") +
@@ -432,7 +464,7 @@
 
     return (
       '<button class="portfolio_gallery_image_button" type="button">' +
-        '<img src="' + escapeHtml(entry.src) + '" alt="' + escapeHtml(alt) + '" loading="lazy" decoding="async">' +
+        '<img src="' + escapeHtml(entry.src) + '" alt="' + escapeHtml(alt) + '" loading="lazy" decoding="async" onload="this.classList.add(\'is-loaded\')" onerror="this.classList.add(\'is-loaded\')">' +
       "</button>"
     );
   }
@@ -550,6 +582,7 @@
         '<h3 class="fn__title">' + escapeHtml(title) + "</h3>" +
         '<div class="img_holder">' +
           '<img src="img/thumb/square.jpg" alt="' + escapeHtml(title) + '">' +
+          '<span class="img-skeleton" aria-hidden="true"></span>' +
           '<div class="abs_img" data-bg-img="' + escapeHtml(item.coverImage) + '"></div>' +
         "</div>" +
         '<div class="portfolio_modal_intro"><p>' + escapeHtml(summary) + "</p></div>" +
@@ -566,6 +599,12 @@
     if (!item) return;
 
     var targetMode = getPortfolioModeForItem(item);
+    var inFiltered = getFilteredPortfolioItems().some(function (entry) { return entry.slug === item.slug; });
+    if (!inFiltered && currentSearchQuery) {
+      currentSearchQuery = "";
+      renderPortfolioSearch(currentLanguage);
+      rebuildPortfolioCarousel(currentLanguage);
+    }
     if (currentPortfolioMode !== targetMode) {
       currentPortfolioMode = targetMode;
       updatePortfolioHeading(currentLanguage);
@@ -701,6 +740,11 @@
     track.setAttribute("data-count", String(items.length));
     var html = "";
     for (var i = 0; i < items.length; i++) html += buildPortfolioCard(items[i], i + 1, lang);
+    if (!items.length) {
+      html = '<div class="portfolio-empty" role="status">' +
+        (lang === "de" ? "Keine Projekte gefunden. Suche anpassen oder zurücksetzen."
+                       : "No projects found. Adjust or clear your search.") + "</div>";
+    }
     track.innerHTML = html;
     track.scrollLeft = 0;
     applyBackgroundImages(track);
@@ -741,6 +785,12 @@
     }
     if (prev) prev.onclick = function () { goTo(Math.max(0, currentPage() - 1)); return false; };
     if (next) next.onclick = function () { goTo(Math.min(pageCount() - 1, currentPage() + 1)); return false; };
+    [prev, next].forEach(function (arrow) {
+      if (!arrow) return;
+      var disabled = items.length <= perPage();
+      arrow.classList.toggle("is-disabled", disabled);
+      arrow.setAttribute("aria-disabled", disabled ? "true" : "false");
+    });
     track.onscroll = function () {
       window.clearTimeout(track._dotTimer);
       track._dotTimer = window.setTimeout(renderDots, 80);
@@ -870,6 +920,44 @@
 
   /* ---------- RENDER PAGE ---------- */
 
+  function renderPortfolioSearch(lang) {
+    var wrap = document.getElementById("portfolio-search-wrap");
+    var input = document.getElementById("portfolio-search-input");
+    var toggle = document.getElementById("portfolio-search-toggle");
+    var clear = document.getElementById("portfolio-search-clear");
+    if (!wrap || !input) return;
+    var de = lang === "de";
+    input.placeholder = de ? "Projekte, Stack, Kategorie suchen" : "Search projects, stack, category";
+    input.setAttribute("aria-label", de ? "Projekte suchen" : "Search projects");
+    if (toggle) toggle.setAttribute("aria-label", de ? "Projekte suchen" : "Search projects");
+    if (clear) clear.setAttribute("aria-label", de ? "Suche zurücksetzen" : "Clear search");
+    if (input.value !== currentSearchQuery) input.value = currentSearchQuery;
+    wrap.classList.toggle("has-query", !!currentSearchQuery);
+    if (currentSearchQuery) wrap.classList.add("is-expanded");
+    if (!input._searchBound) {
+      input._searchBound = true;
+      var debounce = null;
+      input.addEventListener("input", function () {
+        window.clearTimeout(debounce);
+        debounce = window.setTimeout(function () {
+          currentSearchQuery = input.value;
+          wrap.classList.toggle("has-query", !!currentSearchQuery);
+          rebuildPortfolioCarousel(currentLanguage);
+        }, 120);
+      });
+    }
+    if (clear && !clear._searchBound) {
+      clear._searchBound = true;
+      clear.addEventListener("click", function () {
+        currentSearchQuery = "";
+        input.value = "";
+        wrap.classList.remove("has-query");
+        rebuildPortfolioCarousel(currentLanguage);
+        input.focus();
+      });
+    }
+  }
+
   function renderPage(lang) {
     currentLanguage = lang || fallbackLanguage;
     renderLanguageSwitcher(lang);
@@ -880,6 +968,7 @@
     renderEducation(lang);
     renderSkills(lang);
     updatePortfolioHeading(currentLanguage);
+    renderPortfolioSearch(currentLanguage);
     rebuildPortfolioCarousel(currentLanguage);
     bindPortfolioModeLinks();
   }

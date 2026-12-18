@@ -195,7 +195,231 @@
   }
 
 
-  function init() { initReveal(); initNavHighlight(); initBackToTop(); initTyping(); initHero(); }
+
+  /* ---------- Round 8 micro-transitions ---------- */
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* 1+4 Squash press + sliding pill for EN/DE and Dark/Light */
+  function syncSegPill(switcher) {
+    if (!switcher) return;
+    var pill = switcher.querySelector(".seg-pill");
+    if (!pill) {
+      pill = document.createElement("span");
+      pill.className = "seg-pill";
+      pill.setAttribute("aria-hidden", "true");
+      switcher.insertBefore(pill, switcher.firstChild);
+    }
+    var active = switcher.querySelector(".active");
+    if (!active) return;
+    pill.style.width = active.offsetWidth + "px";
+    pill.style.transform = "translateX(" + active.offsetLeft + "px)";
+    pill.classList.add("is-ready");
+  }
+  function syncAllSegPills() {
+    syncSegPill(document.getElementById("site-language-switcher"));
+    syncSegPill(document.getElementById("site-theme-switcher"));
+  }
+  function initSegmented() {
+    document.addEventListener("pointerdown", function (e) {
+      var btn = e.target.closest && e.target.closest(".lang-btn,.theme-btn");
+      if (!btn || reduced) return;
+      btn.classList.remove("is-squash");
+      void btn.offsetWidth;
+      btn.classList.add("is-squash");
+      btn.addEventListener("animationend", function () { btn.classList.remove("is-squash"); }, { once: true });
+    });
+    document.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest(".lang-btn,.theme-btn")) {
+        requestAnimationFrame(syncAllSegPills);
+        setTimeout(syncAllSegPills, 80);
+      }
+    });
+    if ("MutationObserver" in window) {
+      new MutationObserver(function () { syncAllSegPills(); })
+        .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    }
+    window.addEventListener("resize", syncAllSegPills);
+    syncAllSegPills();
+    setTimeout(syncAllSegPills, 300);
+  }
+
+  /* 4b Tabs gliding underline pill */
+  function syncTabPill() {
+    var ul = document.querySelector(".resumo_fn_tabs .tab_header ul");
+    if (!ul) return;
+    var pill = ul.querySelector(".tab-pill");
+    if (!pill) {
+      pill = document.createElement("span");
+      pill.className = "tab-pill";
+      pill.setAttribute("aria-hidden", "true");
+      ul.appendChild(pill);
+    }
+    var active = ul.querySelector("li.active a");
+    if (!active) return;
+    pill.style.width = active.offsetWidth + "px";
+    pill.style.transform = "translate(" + active.offsetLeft + "px," +
+      (active.offsetTop + active.offsetHeight + 2) + "px)";
+    pill.classList.add("is-ready");
+  }
+  function initTabPill() {
+    document.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest(".resumo_fn_tabs .tab_header a,.lang-btn")) {
+        requestAnimationFrame(syncTabPill);
+        setTimeout(syncTabPill, 90);
+      }
+    });
+    window.addEventListener("resize", syncTabPill);
+    syncTabPill();
+    setTimeout(syncTabPill, 350);
+  }
+
+  /* 3 Magnetic primary CTAs: gentle pull, max ~6px, spring back.
+     Fine pointers only; touch and reduced-motion never see it. */
+  function initMagnetic() {
+    if (reduced || !finePointer) return;
+    var targets = document.querySelectorAll(
+      ".resumo_fn_cv_btn a, #send_message, .resumo_fn_right .right_bottom a");
+    targets.forEach(function (el) {
+      el.classList.add("magnetic");
+      var raf = null;
+      el.addEventListener("pointermove", function (e) {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = null;
+          var r = el.getBoundingClientRect();
+          var dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+          var dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+          var clamp = function (v) { return Math.max(-6, Math.min(6, v)); };
+          el.classList.remove("is-returning");
+          el.style.transform = "translate(" + clamp(dx * 6) + "px," + clamp(dy * 4) + "px)";
+        });
+      }, { passive: true });
+      el.addEventListener("pointerleave", function () {
+        el.classList.add("is-returning");
+        el.style.transform = "";
+      });
+    });
+  }
+
+  /* 6 Button to progress. Contact form has NO backend: existing handler
+     (init.js) opens the visitor's mail client via mailto and shows
+     "Your email client should open...". This only mirrors that honestly:
+     progress -> "Email app opening...", never "sent". Empty fields ->
+     error state; the existing empty notice still shows. */
+  function progressButton(el, doneText, restoreText) {
+    if (!el || el._progressBusy) return;
+    el._progressBusy = true;
+    var bar = document.createElement("span");
+    bar.className = "btn-progress";
+    bar.setAttribute("aria-hidden", "true");
+    el.appendChild(bar);
+    el.classList.remove("is-done", "is-error");
+    requestAnimationFrame(function () { el.classList.add("is-progress"); });
+    setTimeout(function () {
+      el.classList.remove("is-progress");
+      el.classList.add("is-done");
+      setButtonLabel(el, doneText);
+      setTimeout(function () {
+        el.classList.remove("is-done");
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        setButtonLabel(el, restoreText());
+        el._progressBusy = false;
+      }, reduced ? 400 : 2000);
+    }, reduced ? 60 : 900);
+  }
+  function setButtonLabel(el, text) {
+    var span = el.querySelector("span:not(.icon):not(.btn-progress)");
+    if (span) { span.textContent = text; return; }
+    var node = null;
+    el.childNodes.forEach(function (n) { if (n.nodeType === 3 && n.textContent.trim()) node = n; });
+    if (node) node.textContent = text;
+    else el.insertBefore(document.createTextNode(text), el.firstChild);
+  }
+  function initProgressButtons() {
+    var send = document.getElementById("send_message");
+    if (send) {
+      send.addEventListener("click", function () {
+        var de = currentLang() === "de";
+        var name = (document.getElementById("name") || {}).value || "";
+        var email = (document.getElementById("email") || {}).value || "";
+        var message = (document.getElementById("message") || {}).value || "";
+        if (!name.trim() || !email.trim() || !message.trim()) {
+          if (send._progressBusy) return;
+          send._progressBusy = true;
+          var bar = document.createElement("span");
+          bar.className = "btn-progress";
+          bar.setAttribute("aria-hidden", "true");
+          send.appendChild(bar);
+          requestAnimationFrame(function () { send.classList.add("is-error"); });
+          setTimeout(function () {
+            send.classList.remove("is-error");
+            if (bar.parentNode) bar.parentNode.removeChild(bar);
+            send._progressBusy = false;
+          }, 1600);
+          return;
+        }
+        progressButton(send,
+          de ? "E-Mail-App wird geöffnet…" : "Email app opening…",
+          function () {
+            var c = window.siteContent && window.siteContent[currentLang()];
+            return (c && c.contact && c.contact.submitButton) || "Email Edwin";
+          });
+      });
+    }
+    var cv = document.querySelector(".resumo_fn_cv_btn a");
+    if (cv) {
+      cv.addEventListener("click", function () {
+        var de = currentLang() === "de";
+        progressButton(cv,
+          de ? "Download gestartet" : "Download started",
+          function () {
+            var c = window.siteContent && window.siteContent[currentLang()];
+            return (c && c.home && c.home.ctas && c.home.ctas.primary) || "Download CV";
+          });
+      });
+    }
+  }
+
+  /* 8 Search expand/collapse chrome (filtering itself lives in app.js) */
+  function initSearchExpand() {
+    var wrap = document.getElementById("portfolio-search-wrap");
+    var toggle = document.getElementById("portfolio-search-toggle");
+    var input = document.getElementById("portfolio-search-input");
+    if (!wrap || !toggle || !input) return;
+    function setExpanded(open) {
+      wrap.classList.toggle("is-expanded", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    toggle.addEventListener("click", function () {
+      var open = !wrap.classList.contains("is-expanded");
+      setExpanded(open);
+      if (open) input.focus();
+    });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        input.value = "";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        setExpanded(false);
+        toggle.focus();
+      }
+    });
+    input.addEventListener("blur", function () {
+      if (!input.value) setTimeout(function () { setExpanded(false); }, 150);
+    });
+    if (input.value) setExpanded(true);
+  }
+
+  /* 5b Gallery images already cached: mark loaded immediately */
+  function initGalleryFade() {
+    if (!("MutationObserver" in window)) return;
+    new MutationObserver(function () {
+      document.querySelectorAll(".portfolio_gallery_image_button img:not(.is-loaded)")
+        .forEach(function (img) { if (img.complete) img.classList.add("is-loaded"); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  function init() { initReveal(); initNavHighlight(); initBackToTop(); initTyping(); initHero();
+    initSegmented(); initTabPill(); initMagnetic(); initProgressButtons(); initSearchExpand(); initGalleryFade(); }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else { init(); }
